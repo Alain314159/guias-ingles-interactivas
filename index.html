@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guías de inglés — Práctica interactiva</title>
+<title>Super Guía de inglés — Práctica interactiva</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f2f5f8; color: #1c2733; line-height: 1.5; }
@@ -11,17 +11,19 @@
   header h1 { margin: 0 0 4px; font-size: 22px; }
   header p { margin: 0; font-size: 14px; opacity: .92; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 12px 12px 60px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 8px; }
   button, select, input[type=text], textarea { font-size: 16px; }
   .btn { min-height: 48px; padding: 10px 18px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; }
   .btn-primary { background: #15803d; color: #fff; }
   .btn-secondary { background: #e2e8f0; color: #1c2733; }
   .btn-danger { background: #fee2e2; color: #991b1b; }
   .btn:active { transform: scale(.98); }
+  .total { font-size: 17px; font-weight: 700; margin: 4px 0 14px; }
   .nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
   .nav a { display: block; padding: 10px 14px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; color: #14532d; text-decoration: none; font-weight: 600; font-size: 15px; }
-  .guide { background: #fff; border: 1px solid #dbe3ea; border-radius: 14px; padding: 16px 14px; margin-bottom: 22px; }
-  .guide h2 { margin: 0 0 4px; font-size: 20px; color: #14532d; }
+  .sec { background: #fff; border: 1px solid #dbe3ea; border-radius: 14px; padding: 16px 14px; margin-bottom: 22px; }
+  .sec h2 { margin: 0 0 4px; font-size: 20px; color: #14532d; }
+  .sec .sub { font-size: 14px; color: #475569; margin: 0 0 8px; }
   .score { display: inline-block; font-weight: 700; background: #dcfce7; color: #14532d; border-radius: 999px; padding: 4px 12px; font-size: 14px; margin: 4px 0 10px; }
   .score.zero { background: #e2e8f0; color: #475569; }
   details.reading { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 10px 12px; margin: 8px 0 16px; }
@@ -32,6 +34,7 @@
   .ex .hint { font-size: 14px; color: #475569; margin: 0 0 10px; }
   .item { margin: 0 0 14px; }
   .item .q { margin-bottom: 6px; }
+  .item .ctx { font-size: 14px; color: #475569; margin-bottom: 6px; }
   .item .fb { display: none; font-size: 14px; margin-top: 6px; padding: 8px 10px; border-radius: 8px; }
   .item.ok .fb { display: block; background: #dcfce7; color: #14532d; }
   .item.bad .fb { display: block; background: #fee2e2; color: #7f1d1d; }
@@ -41,20 +44,18 @@
   .tf button { min-width: 56px; min-height: 44px; border-radius: 10px; border: 2px solid #94a3b8; background: #fff; font-weight: 700; font-size: 16px; cursor: pointer; }
   .tf button.sel-t { background: #15803d; border-color: #15803d; color: #fff; }
   .tf button.sel-f { background: #b91c1c; border-color: #b91c1c; color: #fff; }
-  .item.ok .tf button.sel-t { background: #15803d; border-color: #15803d; color: #fff; }
-  .item.ok .tf button.sel-f { background: #b91c1c; border-color: #b91c1c; color: #fff; }
   .item.bad .tf button { opacity: .85; }
   input[type=text] { width: 100%; padding: 10px 12px; border: 2px solid #94a3b8; border-radius: 10px; background: #fff; }
   input[type=text].blank { width: 150px; display: inline-block; vertical-align: middle; margin: 0 4px; }
   select { padding: 10px 12px; border: 2px solid #94a3b8; border-radius: 10px; background: #fff; min-height: 48px; }
-  select.match { min-width: 100%; }
+  select.match { width: 100%; max-width: 100%; min-width: 0; text-overflow: ellipsis; }
   .item.ok input, .item.ok select { border-color: #15803d; background: #f0fdf4; }
   .item.bad input, .item.bad select { border-color: #dc2626; background: #fef2f2; }
   .boxes { display: flex; flex-wrap: wrap; gap: 8px; }
   .boxes input[type=text] { flex: 1 1 120px; min-width: 120px; width: auto; }
   .boxes input[type=text].box-ok { border-color: #15803d; background: #f0fdf4; }
   .boxes input[type=text].box-bad { border-color: #dc2626; background: #fef2f2; }
-  .match-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .match-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 15px; }
   .match-table td { padding: 6px 4px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
   .match-table td:first-child { font-weight: 600; width: 34%; }
   .opts { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0 0 12px; }
@@ -62,29 +63,31 @@
   textarea { width: 100%; min-height: 180px; padding: 12px; border: 2px solid #94a3b8; border-radius: 10px; resize: vertical; font-family: inherit; }
   .wc { font-size: 14px; color: #475569; margin-top: 4px; }
   .wc.good { color: #15803d; font-weight: 700; }
-  .guide-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .sec-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
   .result { margin-top: 12px; font-size: 17px; font-weight: 700; }
   .result.good { color: #15803d; }
   .result.mid { color: #92400e; }
   ul.tight { margin: 6px 0; padding-left: 20px; }
   .note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin: 0 0 16px; }
   footer { text-align: center; color: #64748b; font-size: 13px; padding: 10px 0 30px; }
+  footer a { color: #14532d; }
 </style>
 </head>
 <body>
 <header>
-  <h1>📘 Guías de inglés — Práctica interactiva</h1>
-  <p>Responde cada guía, comprueba tus respuestas al final y descarga el archivo con tus resultados para enviárselo a Muse.</p>
+  <h1>📘 Super Guía de inglés — Práctica interactiva</h1>
+  <p>Un solo texto, Carlos Pérez, con TODO el contenido de las 5 guías: su vida, su rutina, sus gustos, sus tres amigos y el clima. Todo se practica con este texto.</p>
 </header>
 <div class="wrap">
-  <div class="note">💡 <b>Cómo funciona:</b> tus respuestas se guardan solas en este teléfono (aunque cierres la página). Cuando termines una guía, toca <b>Comprobar</b> para ver tu nota y en qué te equivocaste. El <b>Ejercicio 5 (writing)</b> no se corrige solo: Muse lo revisará con el archivo que descargues.</div>
+  <div class="note">💡 <b>Cómo funciona:</b> tus respuestas se guardan solas en este teléfono (aunque cierres la página). En cada sección toca <b>Comprobar</b> para ver tu nota y en qué te equivocaste. En extracción, cada cuadro acepta cualquiera de las respuestas correctas, en el orden que quieras, pero no repitas la misma en dos cuadros. La <b>redacción final</b> no se corrige sola: Muse la revisará con el archivo que descargues.</div>
   <div class="actions">
     <button class="btn btn-primary" id="btn-download">⬇ Descargar resultados (.txt)</button>
     <button class="btn btn-danger" id="btn-clear-all">🗑 Limpiar todas las respuestas</button>
   </div>
+  <div class="total" id="total">Total: — / 129</div>
   <nav class="nav" id="nav"></nav>
   <main id="app"></main>
-  <footer>Guías de estudio de inglés · Hecho para Alain · Funciona sin internet una vez cargada</footer>
+  <footer>Super Guía de inglés · Hecho para Alain · Funciona sin internet una vez cargada<br><a href="guias-5.html">¿Prefieres las 5 guías separadas?</a></footer>
 </div>
 <script>
 "use strict";
@@ -92,722 +95,612 @@
 function norm(s){ return (s||"").toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim(); }
 function normPad(s){ return " " + norm(s) + " "; }
 function esc(s){ return (s==null?"":String(s)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-function wordCount(t){ var w = (t||"").trim().split(/\s+/).filter(Boolean); return t.trim() ? w.length : 0; }
+function wordCount(t){ var w = (t||"").trim().split(/\s+/).filter(Boolean); return (t||"").trim() ? w.length : 0; }
+function displayFill(parts){ return parts.join("___"); }
 
-/* ---------- data: exact texts and answer keys from the guides ---------- */
-var GUIDES = [
-{
-  id: 1, short: "Guía 1", title: "Guide 1 — “Hello, My Name Is …”",
-  reading: [
-    "My name is Daniel Reyes and I am 19 years old. I am Cuban and I am from Holguín. My birthday is on March 12th. I live at 25 Maceo Street, near the city center. My phone number is 5 555 0192 and my email is daniel.reyes@example.com.",
-    "I am a university student. I study English at the University of Holguín and I am in my second year. I speak Spanish and English, and I am learning French these days because I want to travel to Canada. I am single, and I live with my parents and my little sister. I am tall and thin, with short black hair and brown eyes.",
-    "Please write to me! I am very happy to meet new friends and practice English with them."
+/* ---------- data: ONE text for everything (contains all 5 guides) ---------- */
+/* Nota: dos palabras del vocabulario (address, nationality) aparecían solo como
+   concepto en el texto original ("12 Aguilera Street", "Cuban"); aquí se escriben
+   literales ("My address is…", "My nationality is Cuban") para que las 30
+   palabras de vocabulario aparezcan de verdad en el texto. */
+var LS_KEY = "super-guia-ingles-v1";
+var READING = {
+  id: "lectura", nav: "Lectura · Carlos", title: "Lectura — Carlos Pérez",
+  sub: "Lee el texto (tócalo para abrirlo) y responde Verdadero o Falso. Todo lo demás de la guía sale de este texto.",
+  paragraphs: [
+    "Hello! My name is Carlos Pérez. I am 25 years old. My nationality is Cuban. I am from Santiago de Cuba. My address is 12 Aguilera Street in Santiago de Cuba. My birthday is on June 5th. My phone number is 5 555 1234 and my email is carlos.perez@example.com. I am single. I am tall and thin, with short black hair and brown eyes. I speak Spanish and English. These days, I am learning French because I want to travel to Canada.",
+    "I am a teacher. I work at a primary school in the city center. I am a cheerful and responsible person, and my daily routine is very organized. I usually get up at 6:00 a.m. on weekdays. First, I take a shower and I brush my teeth. Then, I have breakfast with my family. After that, I take the bus to school. My classes are from 8:00 a.m. to 1:00 p.m. In the afternoon, I study English in the library for two hours because I want to improve my English. Every morning, I read the news before work, and every day I practice my French for 30 minutes. I enjoy reading romance novels before bed. I go to bed at 10:30 p.m. I never go to bed after 10:30. On Saturdays, I play baseball with my friends, and on Sundays, I rest at home.",
+    "I love music and I like dancing salsa. I love cooking on Sundays. I don't like getting up early, I hate washing the dishes, and I can't stand fish. My interests are music, dancing and cooking. This week, I am rehearsing a new dance with my friend Laura because there is a competition at the university.",
+    "My best friends are Marie, Kenji and Lucía. Marie is French and she is a chef. She works in a restaurant in the city center and she usually starts work at 10:00 a.m. Kenji is Japanese and he is an engineer. He works outside the city on a solar energy project. He wears a helmet and a yellow vest at work. These days, he is teaching Cuban students how to install solar panels. Lucía is Mexican and she is a journalist. She writes about music and culture. This month, she is interviewing musicians for a documentary. I admire my friends because they are professional and they love their work. I have foreign friends, and I love learning about their countries.",
+    "In Santiago de Cuba, the climate is warm all year. My favorite season is summer. In summer, it is hot and sunny, and it rains almost every afternoon. I always wear shorts and a T-shirt, and I wear sandals, a hat and sunglasses. I always carry a raincoat and an umbrella. In winter, it is cooler and windy, and sometimes it is cloudy. I wear jeans, a sweatshirt, sneakers and a scarf. Right now, the wind is blowing and I am wearing a jacket because I don't like the cold."
   ],
   ex1a: [
-    { s: "Daniel is 20 years old.", a: "F" },
-    { s: "He is from Holguín.", a: "T" },
-    { s: "His birthday is in March.", a: "T" },
-    { s: "He lives on Martí Street.", a: "F" },
-    { s: "He is a high school student.", a: "F" },
+    { s: "Carlos is 25 years old.", a: "T" },
+    { s: "He is from Holguín.", a: "F" },
+    { s: "He is a student.", a: "F" },
+    { s: "He gets up at 6:00 a.m. on weekdays.", a: "T" },
+    { s: "He likes washing the dishes.", a: "F" },
     { s: "He is learning French these days.", a: "T" }
-  ],
-  ex1b: [
-    { q: "Two pieces of contact information", need: 2, keys: ["5 555 0192", "daniel.reyes@example.com"], correct: "5 555 0192 / daniel.reyes@example.com" },
-    { q: "His nationality and his city", need: 2, keys: ["Cuban", "Holguín"], correct: "Cuban / Holguín" },
-    { q: "Two verbs in the present simple", need: 2, keys: ["live", "study", "speak", "want"], correct: "live, study, speak, want (any two)" },
-    { q: "One sentence in the present continuous", need: 1, keys: ["am learning French"], correct: "I am learning French these days (because I want to travel to Canada)." },
-    { q: "Two languages he speaks", need: 2, keys: ["Spanish", "English"], correct: "Spanish / English" },
-    { q: "Two physical features", need: 2, keys: ["tall", "thin", "short black hair", "brown eyes"], correct: "tall, thin, short black hair, brown eyes (any two)" }
-  ],
-  ex1c: {
-    words: [
-      { w: "birthday", a: "c" }, { w: "address", a: "b" }, { w: "nationality", a: "d" },
-      { w: "single", a: "a" }, { w: "email", a: "e" }, { w: "practice", a: "f" }
-    ],
-    options: [
-      ["a", "not married and without a partner"],
-      ["b", "the place where you live (street, number, city)"],
-      ["c", "the day you were born, every year"],
-      ["d", "the country you are from"],
-      ["e", "a way to send messages on the internet"],
-      ["f", "to do something many times to get better"]
-    ]
-  },
-  ex2: { type: "select", bank: ["am", "is", "are", "isn't", "aren't"], topic: "Verbo to be (am / is / are)",
-    items: [
-      { parts: ["My name ", " Daniel."], a: [["is"]] },
-      { parts: ["I ", " 19 years old."], a: [["am"]] },
-      { parts: ["My parents ", " from Holguín."], a: [["are"]] },
-      { parts: ["", " you a student?"], a: [["are"]] },
-      { parts: ["Daniel ", " married. (negative)"], a: [["isn't"]] },
-      { parts: ["What ", " your phone number?"], a: [["is"]] }
-    ] },
-  ex3: { topic: "Present simple vs present continuous",
-    items: [
-      { parts: ["Daniel usually ", " (walk) to the university."], a: [["walks"]] },
-      { parts: ["Right now, he ", " (write) his email address."], a: [["is writing"]] },
-      { parts: ["I ", " (not/speak) German."], a: [["don't speak", "do not speak"]] },
-      { parts: ["They ", " (live) on Maceo Street."], a: [["live"]] },
-      { parts: ["What ", " you ", " (do) now?"], a: [["are"], ["doing"]] },
-      { parts: ["My mother ", " (not/cook) right now."], a: [["isn't cooking", "is not cooking"]] }
-    ] },
-  ex4: [
-    { answer: "My name is Daniel Reyes.", a: ["what is your name"] },
-    { answer: "I am 19 years old.", a: ["how old are you"] },
-    { answer: "I am from Holguín.", a: ["where are you from"] },
-    { answer: "My birthday is on March 12th.", a: ["when is your birthday"] },
-    { answer: "I live at 25 Maceo Street.", a: ["where do you live", "what is your address"] },
-    { answer: "Yes, I am learning French these days.", a: ["are you learning french these days"] }
-  ],
-  ex5: { prompt: "Write about yourself.",
-    bullets: ["name, age, nationality, birthday", "address, phone number or email, studies or job, languages, family, appearance, one thing you are doing these days", "a message to your reader"],
-    include: ["3 uses of to be", "4 verbs in the present simple", "1 present continuous", "2 adjectives", "1 question or request"] }
+  ]
+};
+var VOCAB = {
+  id: "vocab", nav: "Vocabulario", title: "Vocabulario — Une cada palabra con su significado",
+  sub: "Las 30 palabras de las 5 guías, todas dentro del texto de Carlos. Elige la letra correcta para cada una.",
+  groups: [
+    { name: "Guía 1 — Carlos", words: [
+      { w: "birthday", a: "b" }, { w: "address", a: "e" }, { w: "nationality", a: "a" },
+      { w: "single", a: "f" }, { w: "email", a: "d" }, { w: "practice", a: "c" }
+    ], options: [
+      ["a", "the country you are from"],
+      ["b", "the day you were born, every year"],
+      ["c", "to do something again and again to get better"],
+      ["d", "a message you send on the internet"],
+      ["e", "the place where you live (the street and number)"],
+      ["f", "not married; without a husband or wife"]
+    ]},
+    { name: "Guía 2 — Gustos", words: [
+      { w: "cheerful", a: "c" }, { w: "enjoy", a: "a" }, { w: "hate", a: "f" },
+      { w: "interest", a: "e" }, { w: "rehearse", a: "d" }, { w: "competition", a: "b" }
+    ], options: [
+      ["a", "to get pleasure from something"],
+      ["b", "a contest in which people try to win"],
+      ["c", "always happy and positive"],
+      ["d", "to practice a performance before the real one"],
+      ["e", "something you like to do or learn about"],
+      ["f", "to dislike something very strongly"]
+    ]},
+    { name: "Guía 3 — Rutina", words: [
+      { w: "routine", a: "c" }, { w: "organized", a: "f" }, { w: "improve", a: "a" },
+      { w: "rest", a: "e" }, { w: "weekdays", a: "b" }, { w: "responsible", a: "d" }
+    ], options: [
+      ["a", "to make something better"],
+      ["b", "Monday to Friday (not Saturday or Sunday)"],
+      ["c", "the things you do every day, in the same order"],
+      ["d", "a person who does their duties and can be trusted"],
+      ["e", "to relax and do nothing for a while"],
+      ["f", "someone who plans well and keeps things in order"]
+    ]},
+    { name: "Guía 4 — Amigos", words: [
+      { w: "journalist", a: "f" }, { w: "chef", a: "a" }, { w: "foreign", a: "e" },
+      { w: "engineer", a: "b" }, { w: "admire", a: "c" }, { w: "project", a: "d" }
+    ], options: [
+      ["a", "a person who cooks in a restaurant"],
+      ["b", "a person who designs or builds machines and systems"],
+      ["c", "to like and respect someone very much"],
+      ["d", "a plan with a goal, often with many tasks"],
+      ["e", "from another country"],
+      ["f", "a person who writes news for a newspaper or website"]
+    ]},
+    { name: "Guía 5 — Clima", words: [
+      { w: "season", a: "c" }, { w: "windy", a: "e" }, { w: "cloudy", a: "a" },
+      { w: "raincoat", a: "f" }, { w: "scarf", a: "b" }, { w: "climate", a: "d" }
+    ], options: [
+      ["a", "with many clouds in the sky"],
+      ["b", "a long piece of cloth you wear around your neck"],
+      ["c", "one of the four parts of the year (spring, summer, autumn, winter)"],
+      ["d", "the usual weather in a place"],
+      ["e", "with a lot of wind"],
+      ["f", "a coat that protects you from the rain"]
+    ]}
+  ]
+};
+
+var GRAMMAR = [
+{
+  id: "tobe", nav: "Verbo to be", title: "Gramática 1 — Verbo to be (am / is / are)",
+  sub: "Completa con am, is, are, isn't o aren't. Todo sale del texto de Carlos.",
+  kind: "fill-select", bank: ["am", "is", "are", "isn't", "aren't"],
+  items: [
+    { parts: ["My name ", " Carlos Pérez."], a: [["is"]] },
+    { parts: ["I ", " 25 years old."], a: [["am"]] },
+    { parts: ["Carlos ", " a student. He is a teacher."], a: [["isn't"]] },
+    { parts: ["My classes ", " from 8:00 a.m. to 1:00 p.m."], a: [["are"]] },
+    { parts: ["Marie and Kenji ", " from Cuba. They are French and Japanese."], a: [["aren't"]] },
+    { parts: ["I ", " a cheerful and responsible person."], a: [["am"]] },
+    { parts: ["Right now, the wind ", " blowing."], a: [["is"]] },
+    { parts: ["Lucía ", " a journalist."], a: [["is"]] }
+  ]
 },
 {
-  id: 2, short: "Guía 2", title: "Guide 2 — “Camila's Favorite Things”",
-  reading: [
-    "Camila is a 20-year-old student from Santiago de Cuba. She lives in Holguín now because she studies at the university. She is a cheerful girl with many interests.",
-    "Camila loves music and she listens to it every day. She likes dancing salsa with her friends on Saturdays, and she enjoys reading romance novels before bed. She also likes cooking, but she doesn't like washing the dishes. She hates getting up early, so she sets three alarms every morning! Her favorite food is chocolate cake, but she can't stand fish. This week, she is practicing a new dance because there is a competition at the university. She doesn't like practicing alone, so she is rehearsing with her friend Laura.",
-    "Camila is a positive person. She says that life is better when you spend time on the things you love."
-  ],
-  ex1a: [
-    { s: "Camila is from Holguín.", a: "F" },
-    { s: "She likes dancing salsa on Saturdays.", a: "T" },
-    { s: "She likes washing the dishes.", a: "F" },
-    { s: "She hates getting up early.", a: "T" },
-    { s: "She loves fish.", a: "F" },
-    { s: "This week, she is practicing a new dance.", a: "T" }
-  ],
-  ex1b: [
-    { q: "Three things Camila likes or loves", need: 3, keys: ["music", "dancing salsa", "reading romance novels", "cooking"], correct: "music, dancing salsa, reading romance novels, cooking (any three)" },
-    { q: "Two things she doesn't like", need: 2, keys: ["washing the dishes", "getting up early", "fish"], correct: "washing the dishes, getting up early, fish (any two)" },
-    { q: "Two verbs of feeling (like, love, hate...)", need: 2, keys: ["like", "love", "hate", "enjoy", "can't stand"], correct: "like, love, hate, enjoy, can't stand (any two)" },
-    { q: "One sentence in the present continuous", need: 1, keys: ["practicing a new dance", "rehearsing with her friend Laura"], correct: "This week, she is practicing a new dance. / She is rehearsing with her friend Laura." },
-    { q: "One sentence with because", need: 1, keys: ["because there is a competition", "because she studies at the university"], correct: "This week, she is practicing a new dance because there is a competition at the university." },
-    { q: "Two time expressions", need: 2, keys: ["every day", "on Saturdays", "before bed", "every morning", "this week"], correct: "every day, on Saturdays, before bed, every morning, this week (any two)" }
-  ],
-  ex1c: {
-    words: [
-      { w: "cheerful", a: "f" }, { w: "enjoy", a: "e" }, { w: "hate", a: "d" },
-      { w: "interest", a: "b" }, { w: "rehearse", a: "a" }, { w: "competition", a: "c" }
-    ],
-    options: [
-      ["a", "to practice something before you show it to people"],
-      ["b", "something you like to do or learn about"],
-      ["c", "a contest in which people try to win"],
-      ["d", "to dislike something very much"],
-      ["e", "to get pleasure from something"],
-      ["f", "always happy and positive"]
-    ]
-  },
-  ex2: { type: "text", topic: "Forma -ing (like / love / hate + -ing)",
-    items: [
-      { parts: ["I love ", " (dance) salsa."], a: [["dancing"]] },
-      { parts: ["She doesn't like ", " (wash) the dishes."], a: [["washing"]] },
-      { parts: ["They enjoy ", " (watch) movies at night."], a: [["watching"]] },
-      { parts: ["My brother hates ", " (get up) early."], a: [["getting up"]] },
-      { parts: ["Do you like ", " (cook)?"], a: [["cooking"]] },
-      { parts: ["We don't enjoy ", " (clean) the house."], a: [["cleaning"]] }
-    ] },
-  ex3: { topic: "Present simple vs present continuous",
-    items: [
-      { parts: ["Camila usually ", " (listen) to music at night."], a: [["listens"]] },
-      { parts: ["Look! She ", " (dance) with her friend."], a: [["is dancing"]] },
-      { parts: ["My brother ", " (not/eat) fish."], a: [["doesn't eat", "does not eat"]] },
-      { parts: ["They ", " (rehearse) for the competition this week."], a: [["are rehearsing"]] },
-      { parts: ["What ", " you ", " (like) to do on Sundays?"], a: [["do"], ["like"]] },
-      { parts: ["He ", " (not/read) a novel right now."], a: [["isn't reading", "is not reading"]] }
-    ] },
-  ex4: [
-    { answer: "She loves music.", a: ["what does she love", "what does camila love"] },
-    { answer: "No, she doesn't.", a: ["does she like washing the dishes", "does she like fish", "does she like getting up early"] },
-    { answer: "Because she doesn't like practicing alone.", a: ["why is she rehearsing with laura", "why is she rehearsing with her friend laura"] },
-    { answer: "Her favorite food is chocolate cake.", a: ["what is her favorite food"] },
-    { answer: "On Saturdays.", a: ["when does she dance salsa", "when does she like dancing salsa"] },
-    { answer: "Yes, she is.", a: ["is she practicing a new dance this week"] }
-  ],
-  ex5: { prompt: "Describe a friend (or yourself) and his/her likes and dislikes.",
-    bullets: ["name, age, where he/she is from", "three things he/she likes, two things he/she doesn't like (with reasons), and one thing he/she is doing this week", "your opinion of this person"],
-    include: ["3 verbs of liking (like, love, enjoy) + -ing", "2 dislikes (don't like, hate) + -ing", "1 present continuous", "2 sentences with because"] }
+  id: "verbs", nav: "Simple vs continuous", title: "Gramática 2 — Present simple vs present continuous",
+  sub: "Escribe el verbo en la forma correcta. Rutinas y cosas de siempre → present simple. Ahora, estos días, esta semana, este mes → present continuous.",
+  kind: "fill-text",
+  items: [
+    { parts: ["Carlos usually ", " (get up) at 6:00 a.m. on weekdays."], a: [["gets up"]] },
+    { parts: ["He ", " (take) the bus to school."], a: [["takes"]] },
+    { parts: ["He ", " (study) English in the library for two hours."], a: [["studies"]] },
+    { parts: ["He ", " (play) baseball on Saturdays."], a: [["plays"]] },
+    { parts: ["It ", " (rain) almost every afternoon in summer."], a: [["rains"]] },
+    { parts: ["These days, he ", " (learn) French."], a: [["is learning"]] },
+    { parts: ["This week, he ", " (rehearse) a new dance."], a: [["is rehearsing"]] },
+    { parts: ["Right now, the wind ", " (blow)."], a: [["is blowing"]] },
+    { parts: ["These days, Kenji ", " (teach) Cuban students how to install solar panels."], a: [["is teaching"]] },
+    { parts: ["This month, Lucía ", " (interview) musicians for a documentary."], a: [["is interviewing"]] }
+  ]
 },
 {
-  id: 3, short: "Guía 3", title: "Guide 3 — “Luis's Busy Day”",
-  reading: [
-    "Luis is a 21-year-old university student. He is very organized and he has the same routine from Monday to Friday.",
-    "On weekdays, Luis gets up at 6:00 a.m. First, he takes a shower and brushes his teeth. Then he has breakfast with his mother: usually bread with eggs and a cup of coffee. He leaves home at 7:15 and takes the bus to the university. His classes start at 8:00 and finish at 1:00 p.m. He has lunch in the cafeteria with his friends, and in the afternoon he studies in the library for two hours. He gets home at 6:00, helps his mother with dinner and watches TV. He never goes to bed after 10:30 because he needs to rest. On Saturdays, he sleeps late and plays baseball with his neighbors. This month, he is also going to an English club on Tuesdays because he wants to improve his speaking.",
-    "Luis is a responsible student. For him, a good routine is the secret of a good life."
-  ],
-  ex1a: [
-    { s: "Luis gets up at 6:00 a.m. on weekdays.", a: "T" },
-    { s: "He has breakfast alone.", a: "F" },
-    { s: "His classes finish at 1:00 p.m.", a: "T" },
-    { s: "He has lunch at home.", a: "F" },
-    { s: "He goes to bed after 10:30.", a: "F" },
-    { s: "He is going to an English club this month.", a: "T" }
-  ],
-  ex1b: [
-    { q: "Two sequence words", need: 2, keys: ["First", "Then"], correct: "First / Then" },
-    { q: "Three daily activities", need: 3, keys: ["gets up", "takes a shower", "brushes his teeth", "has breakfast", "takes the bus", "studies", "watches TV"], correct: "gets up, takes a shower, brushes his teeth, has breakfast, takes the bus, studies, watches TV (any three)" },
-    { q: "Two time expressions with clock times", need: 2, keys: ["6:00", "7:15", "8:00", "1:00", "10:30"], correct: "6:00 a.m., 7:15, 8:00, 1:00 p.m., 6:00, 10:30 (any two)" },
-    { q: "One adverb of frequency", need: 1, keys: ["usually", "never"], correct: "usually / never" },
-    { q: "One sentence in the present continuous", need: 1, keys: ["going to an English club"], correct: "This month, he is also going to an English club on Tuesdays." },
-    { q: "One thing he does on weekends", need: 1, keys: ["sleeps late", "plays baseball"], correct: "sleeps late / plays baseball with his neighbors" }
-  ],
-  ex1c: {
-    words: [
-      { w: "routine", a: "c" }, { w: "organized", a: "e" }, { w: "improve", a: "b" },
-      { w: "rest", a: "d" }, { w: "weekdays", a: "a" }, { w: "responsible", a: "f" }
-    ],
-    options: [
-      ["a", "the days from Monday to Friday"],
-      ["b", "to make something better"],
-      ["c", "the things you do regularly, in the same order"],
-      ["d", "to relax and stop working"],
-      ["e", "someone who plans well and keeps things in order"],
-      ["f", "a person who does their duties and can be trusted"]
-    ]
-  },
-  ex2: { type: "select", bank: ["at", "in", "on", "from", "to"], topic: "Preposiciones (at / in / on / from / to)",
-    items: [
-      { parts: ["Luis gets up ", " 6:00 a.m."], a: [["at"]] },
-      { parts: ["He studies in the library ", " the afternoon."], a: [["in"]] },
-      { parts: ["He plays baseball ", " Saturdays."], a: [["on"]] },
-      { parts: ["His classes are ", " 8:00 ", " 1:00."], a: [["from"], ["to"]] },
-      { parts: ["I usually go to bed ", " midnight."], a: [["at"]] },
-      { parts: ["We have English class ", " Tuesdays."], a: [["on"]] }
-    ] },
-  ex3: { topic: "Present simple vs present continuous",
-    items: [
-      { parts: ["Luis usually ", " (take) the bus."], a: [["takes"]] },
-      { parts: ["Right now, he ", " (study) in the library."], a: [["is studying"]] },
-      { parts: ["I ", " (not/watch) TV in the morning."], a: [["don't watch", "do not watch"]] },
-      { parts: ["This month, they ", " (go) to an English club."], a: [["are going"]] },
-      { parts: ["What time ", " your classes ", " (start)?"], a: [["do"], ["start"]] },
-      { parts: ["She ", " (not/sleep) now; she is at work."], a: [["isn't sleeping", "is not sleeping"]] }
-    ] },
-  ex4: [
-    { answer: "He gets up at 6:00 a.m.", a: ["what time does he get up", "when does he get up"] },
-    { answer: "He has breakfast with his mother.", a: ["who does he have breakfast with"] },
-    { answer: "He takes the bus to the university.", a: ["how does he go to the university", "how does he get to the university"] },
-    { answer: "He studies in the library for two hours.", a: ["how long does he study in the library", "where does he study in the afternoon"] },
-    { answer: "No, he never goes to bed after 10:30.", a: ["does he go to bed after 10 30"] },
-    { answer: "Yes, he is going to an English club this month.", a: ["is he going to an english club this month"] }
-  ],
-  ex5: { prompt: "Describe your daily routine (or the routine of a person you know).",
-    bullets: ["who the person is and what the routine is like in general", "morning, afternoon and evening with times, the weekend, and one thing that is different this month", "your opinion of this routine"],
-    include: ["3 uses of to be", "4 verbs in the present simple with clock times", "2 sequence words (first, then, after that, finally)", "2 adverbs of frequency", "1 present continuous"] }
+  id: "ing", nav: "like + -ing", title: "Gramática 3 — like / love / hate / enjoy / can't stand + -ing",
+  sub: "Después de like, love, hate, enjoy y can't stand el verbo va en -ing. Escribe la forma -ing.",
+  kind: "fill-text",
+  items: [
+    { parts: ["I like ", " (dance) salsa."], a: [["dancing"]] },
+    { parts: ["I enjoy ", " (read) romance novels before bed."], a: [["reading"]] },
+    { parts: ["I don't like ", " (get up) early."], a: [["getting up"]] },
+    { parts: ["I hate ", " (wash) the dishes."], a: [["washing"]] },
+    { parts: ["I can't stand ", " (eat) fish."], a: [["eating"]] },
+    { parts: ["I love ", " (cook) on Sundays."], a: [["cooking"]] }
+  ]
 },
 {
-  id: 4, short: "Guía 4", title: "Guide 4 — “Three Friends, Three Jobs”",
-  reading: [
-    "In my neighborhood, there are three foreign people who live and work in Holguín. They are my friends, and they have very interesting jobs.",
-    "Marie is French. She is a chef and she works in a restaurant in the city center. She starts work at 10:00 a.m. and finishes at midnight, so she has a very busy life. She loves cooking Cuban food with local ingredients. Kenji is Japanese. He is an engineer and he works on a solar energy project outside the city. He usually wears a helmet and a yellow vest. These days, he is teaching Cuban students how to install solar panels. Lucía is Mexican. She is a journalist and she writes about Cuban music and culture. This month, she is interviewing musicians for a documentary.",
-    "I admire my friends because they are professional and they love their work. They also teach me that every job is important."
-  ],
-  ex1a: [
-    { s: "Marie is Japanese.", a: "F" },
-    { s: "She is a chef.", a: "T" },
-    { s: "Kenji works in a restaurant.", a: "F" },
-    { s: "He is teaching students these days.", a: "T" },
-    { s: "Lucía is a journalist.", a: "T" },
-    { s: "Lucía is from Brazil.", a: "F" }
-  ],
-  ex1b: [
-    { q: "Three nationalities", need: 3, keys: ["French", "Japanese", "Mexican"], correct: "French / Japanese / Mexican" },
-    { q: "Three jobs", need: 3, keys: ["chef", "engineer", "journalist"], correct: "chef / engineer / journalist" },
-    { q: "Two verbs in the present simple", need: 2, keys: ["works", "starts", "finishes", "loves", "wears", "writes"], correct: "works, starts, finishes, loves, wears, writes (any two)" },
-    { q: "Two sentences in the present continuous", need: 2, keys: ["teaching Cuban students", "interviewing musicians"], correct: "These days, he is teaching Cuban students how to install solar panels. / This month, she is interviewing musicians for a documentary." },
-    { q: "One place of work", need: 1, keys: ["restaurant in the city center", "outside the city", "solar energy project"], correct: "a restaurant in the city center / outside the city (solar energy project)" },
-    { q: "Two things Kenji usually wears", need: 2, keys: ["helmet", "yellow vest"], correct: "a helmet / a yellow vest" }
-  ],
-  ex1c: {
-    words: [
-      { w: "journalist", a: "f" }, { w: "chef", a: "d" }, { w: "foreign", a: "c" },
-      { w: "engineer", a: "b" }, { w: "admire", a: "a" }, { w: "project", a: "e" }
-    ],
-    options: [
-      ["a", "to respect and like someone very much"],
-      ["b", "a person who designs or builds machines, roads or systems"],
-      ["c", "from another country"],
-      ["d", "a person who cooks professionally in a restaurant"],
-      ["e", "a planned piece of work with a goal"],
-      ["f", "a person who writes news and reports"]
-    ]
-  },
-  ex2: { type: "select", bank: ["a", "an", "is", "are", "isn't", "aren't"], topic: "Artículos a / an + verbo to be",
-    items: [
-      { parts: ["Kenji is ", " engineer."], a: [["an"]] },
-      { parts: ["Lucía is ", " journalist."], a: [["a"]] },
-      { parts: ["My uncle is ", " electrician."], a: [["an"]] },
-      { parts: ["Marie ", " Italian. She is French. (negative)"], a: [["isn't"]] },
-      { parts: ["Lucía and Kenji ", " Cuban. (negative)"], a: [["aren't"]] },
-      { parts: ["", " you a student or a teacher?"], a: [["are"]] }
-    ] },
-  ex3: { topic: "Present simple vs present continuous",
-    items: [
-      { parts: ["Marie usually ", " (start) work at 10:00 a.m."], a: [["starts"]] },
-      { parts: ["Right now, Kenji ", " (teach) a class."], a: [["is teaching"]] },
-      { parts: ["Lucía ", " (not/write) about sports."], a: [["doesn't write", "does not write"]] },
-      { parts: ["This month, they ", " (work) on a new project."], a: [["are working"]] },
-      { parts: ["Where ", " your uncle ", " (work)?"], a: [["does"], ["work"]] },
-      { parts: ["He ", " (not/wear) a helmet today."], a: [["isn't wearing", "is not wearing"]] }
-    ] },
-  ex4: [
-    { answer: "Marie is French.", a: ["where is marie from", "what nationality is marie"] },
-    { answer: "Kenji is an engineer.", a: ["what is kenjis job", "what does kenji do"] },
-    { answer: "Marie works in a restaurant in the city center.", a: ["where does marie work"] },
-    { answer: "She starts work at 10:00 a.m.", a: ["what time does she start work"] },
-    { answer: "Yes, Lucía is interviewing musicians this month.", a: ["is lucia interviewing musicians this month"] },
-    { answer: "Because they are professional and they love their work.", a: ["why do you admire your friends"] }
-  ],
-  ex5: { prompt: "Describe two people who work in your neighborhood or in your family.",
-    bullets: ["who the two people are and where they are from", "their jobs, places of work, schedules, what they wear at work, and one thing each person is doing these days", "your opinion of their jobs"],
-    include: ["3 uses of to be", "4 verbs in the present simple", "1 present continuous", "2 jobs", "1 nationality", "1 sentence about what one of them wears at work"] }
+  id: "prep", nav: "Preposiciones", title: "Gramática 4 — Preposiciones (at / in / on / from / to)",
+  sub: "Completa con at, in, on, from o to. Recuerda: at + hora, in + la biblioteca, on + días.",
+  kind: "fill-select", bank: ["at", "in", "on", "from", "to"],
+  items: [
+    { parts: ["I get up ", " 6:00 a.m."], a: [["at"]] },
+    { parts: ["My classes are ", " 8:00 a.m. ", " 1:00 p.m."], a: [["from"], ["to"]] },
+    { parts: ["I go to bed ", " 10:30 p.m."], a: [["at"]] },
+    { parts: ["", " Saturdays, I play baseball with my friends."], a: [["on"]] },
+    { parts: ["In the afternoon, I study English ", " the library."], a: [["in"]] },
+    { parts: ["I work ", " a primary school in the city center."], a: [["at"]] }
+  ]
 },
 {
-  id: 5, short: "Guía 5", title: "Guide 5 — “Weather and Clothes in My City”",
-  reading: [
-    "I live in Holguín, and the weather here is warm all year, but it changes a little with the seasons. In summer, it is hot and sunny, and it rains almost every afternoon. In winter, it is cooler and windy, especially in the morning.",
-    "In summer, I usually wear light clothes: shorts, a T-shirt and sandals. I always carry a hat and sunglasses because the sun is very strong. When it rains, I wear a raincoat and I take an umbrella. In winter, I put on jeans, a sweatshirt and sneakers. Sometimes, when it is cloudy and cold, I wear a jacket too. Today is a cool and cloudy day. Right now, the wind is blowing and I am wearing jeans and a jacket. My sister is wearing a scarf because she doesn't like the cold. We are walking to the park with our dog.",
-    "I love the climate of my city. It is never too cold, so I can wear my favorite clothes all year."
+  id: "art", nav: "Artículos a / an", title: "Gramática 5 — Artículos (a / an)",
+  sub: "Completa con a o an. An va antes de sonido de vocal (an umbrella, an engineer, an organized person).",
+  kind: "fill-select", bank: ["a", "an"],
+  items: [
+    { parts: ["I am ", " teacher."], a: [["a"]] },
+    { parts: ["I work at ", " primary school."], a: [["a"]] },
+    { parts: ["I carry ", " umbrella."], a: [["an"]] },
+    { parts: ["Kenji is ", " engineer."], a: [["an"]] },
+    { parts: ["There is ", " competition at the university."], a: [["a"]] },
+    { parts: ["He is ", " organized person."], a: [["an"]] }
+  ]
+},
+{
+  id: "quest", nav: "Formar preguntas", title: "Gramática 6 — Formar preguntas",
+  sub: "Escribe la pregunta para cada respuesta. Todas salen del texto de Carlos. Ojo: Where is he from? (origen) no es lo mismo que Where does he live? (dirección). Y una pregunta puede ser correcta sin «these days»: «What is he learning?» también vale.",
+  kind: "question",
+  items: [
+    { answer: "His name is Carlos Pérez.", ctx: "", a: ["what is his name"] },
+    { answer: "He is 25 years old.", ctx: "", a: ["how old is he"] },
+    { answer: "He is from Santiago de Cuba.", ctx: "", a: ["where is he from"] },
+    { answer: "He lives at 12 Aguilera Street.", ctx: "", a: ["where does he live", "what is his address"] },
+    { answer: "His birthday is on June 5th.", ctx: "", a: ["when is his birthday"] },
+    { answer: "His phone number is 5 555 1234.", ctx: "", a: ["what is his phone number"] },
+    { answer: "His email is carlos.perez@example.com.", ctx: "", a: ["what is his email"] },
+    { answer: "Yes, he is single.", ctx: "", a: ["is he single"] },
+    { answer: "He is tall and thin, with short black hair and brown eyes.", ctx: "", a: ["what does he look like"] },
+    { answer: "He speaks Spanish and English.", ctx: "", a: ["what languages does he speak"] },
+    { answer: "He is learning French.", ctx: "", a: ["what is he learning these days", "what is he learning"] },
+    { answer: "Because he wants to travel to Canada.", ctx: "", a: ["why is he learning french", "why is he learning french these days"] },
+    { answer: "He is a teacher.", ctx: "", a: ["what does he do"] },
+    { answer: "He works at a primary school in the city center.", ctx: "", a: ["where does he work"] },
+    { answer: "He gets up at 6:00 a.m.", ctx: "", a: ["what time does he get up"] },
+    { answer: "He takes the bus.", ctx: "", a: ["how does he go to school"] },
+    { answer: "He studies in the library for two hours.", ctx: "", a: ["how long does he study in the library"] },
+    { answer: "Because he wants to improve his English.", ctx: "", a: ["why does he study in the library", "why does he study english in the library"] },
+    { answer: "He plays baseball with his friends.", ctx: "", a: ["what does he do on saturdays"] },
+    { answer: "He rests at home.", ctx: "", a: ["what does he do on sundays"] },
+    { answer: "He loves music.", ctx: "", a: ["what does he love"] },
+    { answer: "He likes dancing salsa.", ctx: "", a: ["what does he like"] },
+    { answer: "He hates washing the dishes.", ctx: "", a: ["what does he hate"] },
+    { answer: "He can't stand fish.", ctx: "", a: ["what cant he stand"] },
+    { answer: "Because there is a competition at the university.", ctx: "", a: ["why is he rehearsing a new dance"] },
+    { answer: "He is rehearsing with his friend Laura.", ctx: "", a: ["who is he rehearsing with"] },
+    { answer: "Marie is French and she is a chef.", ctx: "", a: ["who is marie"] },
+    { answer: "She is a chef.", ctx: "", a: ["what is her job", "what does she do"] },
+    { answer: "She works in a restaurant in the city center.", ctx: "", a: ["where does she work"] },
+    { answer: "She starts work at 10:00 a.m.", ctx: "", a: ["what time does she start work"] },
+    { answer: "Kenji is Japanese and he is an engineer.", ctx: "", a: ["who is kenji"] },
+    { answer: "He wears a helmet and a yellow vest.", ctx: "", a: ["what does he wear at work"] },
+    { answer: "He is teaching Cuban students how to install solar panels.", ctx: "", a: ["what is he teaching these days", "what is he teaching"] },
+    { answer: "Lucía is Mexican and she is a journalist.", ctx: "", a: ["who is lucia"] },
+    { answer: "She is interviewing musicians for a documentary.", ctx: "", a: ["what is she doing this month", "what is she doing"] },
+    { answer: "Because they are professional and they love their work.", ctx: "", a: ["why does carlos admire his friends"] },
+    { answer: "In summer, it is hot and sunny.", ctx: "", a: ["what is the weather like in summer"] },
+    { answer: "His favorite season is summer.", ctx: "", a: ["what is his favorite season"] },
+    { answer: "He wears shorts and a T-shirt, sandals, a hat and sunglasses.", ctx: "", a: ["what does he wear in summer"] },
+    { answer: "He wears jeans, a sweatshirt, sneakers and a scarf.", ctx: "", a: ["what does he wear in winter"] },
+    { answer: "Because he doesn't like the cold.", ctx: "He is wearing a jacket.", a: ["why is he wearing a jacket"] },
+    { answer: "Yes, it is.", ctx: "The wind is blowing.", a: ["is the wind blowing"] }
+  ]
+},
+{
+  id: "extract", nav: "Extracción", title: "Extracción — Saca la información del texto",
+  sub: "Un ejercicio por tipo, cada uno distinto. Una cosa por cuadro, en el orden que quieras: cada cuadro acepta cualquiera de las respuestas correctas, pero no repitas la misma en dos cuadros.",
+  kind: "extract",
+  items: [
+    { q: "Contact information: phone and email", need: 2, groups: [["5 555 1234", "55551234"], ["carlos.perez@example.com"]], correct: "5 555 1234 / carlos.perez@example.com" },
+    { q: "Two clock times from his day", need: 2, groups: [["6:00"], ["8:00"], ["1:00"], ["10:30"], ["10:00"]], correct: "6:00 a.m., 8:00 a.m., 1:00 p.m., 10:30 p.m., 10:00 a.m. (any two)" },
+    { q: "Three things he likes or loves", need: 3, groups: [["music"], ["dancing salsa"], ["cooking"], ["reading romance novels", "reading novels"], ["baseball"]], correct: "music, dancing salsa, cooking, reading romance novels, baseball (any three)" },
+    { q: "Four clothing items from the text", need: 4, groups: [["shorts"], ["t-shirt", "tshirt"], ["sandals"], ["hat"], ["sunglasses"], ["raincoat"], ["umbrella"], ["jeans"], ["sweatshirt"], ["sneakers"], ["scarf"], ["jacket"], ["helmet"], ["vest"]], correct: "shorts, T-shirt, sandals, hat, sunglasses, raincoat, umbrella, jeans, sweatshirt, sneakers, scarf, jacket, helmet, vest (any four)" },
+    { q: "Three weather words", need: 3, groups: [["warm"], ["hot"], ["sunny"], ["cool", "cooler"], ["windy"], ["cloudy"], ["cold"], ["rain", "rains"]], correct: "warm, hot, sunny, cool/cooler, windy, cloudy, cold, rain (any three)" }
+  ]
+},
+{
+  id: "writing", nav: "Redacción final", title: "Redacción final — Write about yourself",
+  sub: "Una sola redacción con todo, usando a Carlos como modelo: 100–120 palabras. No se corrige sola: Muse la revisará con el archivo que descargues.",
+  kind: "writing",
+  prompt: "Write about yourself — all in one text (100–120 words).",
+  bullets: [
+    "name, age, nationality, where you are from, birthday",
+    "address, phone number or email",
+    "single or married, what you look like",
+    "your job or studies, languages",
+    "your daily routine (with clock times)",
+    "three things you like and two you don't like (with reasons)",
+    "your friends (names, jobs, nationalities)",
+    "the weather and the clothes in your city",
+    "one thing you are doing these days",
+    "a question or a request for your reader"
   ],
-  ex1a: [
-    { s: "The weather in Holguín is cold all year.", a: "F" },
-    { s: "In summer, it rains almost every afternoon.", a: "T" },
-    { s: "The writer wears a raincoat when it rains.", a: "T" },
-    { s: "In winter, the writer wears shorts and sandals.", a: "F" },
-    { s: "Today is a hot and sunny day.", a: "F" },
-    { s: "The writer's sister is wearing a scarf.", a: "T" }
-  ],
-  ex1b: [
-    { q: "Three weather words", need: 3, keys: ["warm", "hot", "sunny", "cooler", "windy", "cloudy", "cold", "cool"], correct: "warm, hot, sunny, cooler, windy, cloudy, cold, cool (any three)" },
-    { q: "Four clothing items", need: 4, keys: ["shorts", "T-shirt", "sandals", "hat", "sunglasses", "raincoat", "umbrella", "jeans", "sweatshirt", "sneakers", "jacket", "scarf"], correct: "shorts, T-shirt, sandals, hat, sunglasses, raincoat, umbrella, jeans, sweatshirt, sneakers, jacket, scarf (any four)" },
-    { q: "Two verbs in the present simple", need: 2, keys: ["live", "wear", "carry", "put on", "love"], correct: "live, wear, carry, put on, love (any two)" },
-    { q: "Two sentences in the present continuous", need: 2, keys: ["wind is blowing", "I am wearing jeans", "sister is wearing a scarf", "walking to the park"], correct: "Right now, the wind is blowing. / I am wearing jeans and a jacket. / My sister is wearing a scarf. / We are walking to the park with our dog. (any two)" },
-    { q: "One sentence with because", need: 1, keys: ["because the sun is very strong", "because she doesn't like the cold"], correct: "I always carry a hat and sunglasses because the sun is very strong. / My sister is wearing a scarf because she doesn't like the cold." },
-    { q: "Two adverbs of frequency", need: 2, keys: ["usually", "always", "sometimes", "never"], correct: "usually, always, sometimes, never (any two)" }
-  ],
-  ex1c: {
-    words: [
-      { w: "season", a: "c" }, { w: "windy", a: "f" }, { w: "cloudy", a: "b" },
-      { w: "raincoat", a: "d" }, { w: "scarf", a: "a" }, { w: "climate", a: "e" }
-    ],
-    options: [
-      ["a", "a long piece of cloth you wear around your neck"],
-      ["b", "with a lot of clouds in the sky"],
-      ["c", "one of the four parts of the year"],
-      ["d", "a coat that protects you from the rain"],
-      ["e", "the usual weather in a place"],
-      ["f", "with a lot of wind"]
-    ]
-  },
-  ex2: { type: "select", bank: ["is", "are", "isn't", "aren't"], topic: "Verbo to be (is / are)",
-    items: [
-      { parts: ["It ", " sunny today."], a: [["is"]] },
-      { parts: ["The clouds ", " gray."], a: [["are"]] },
-      { parts: ["It ", " cold in Cuba in July. (negative)"], a: [["isn't"]] },
-      { parts: ["My shoes ", " new."], a: [["are"]] },
-      { parts: ["", " it raining now?"], a: [["is"]] },
-      { parts: ["The students ", " wearing coats. (negative)"], a: [["aren't"]] }
-    ] },
-  ex3: { topic: "Present simple vs present continuous",
-    items: [
-      { parts: ["It usually ", " (rain) in the afternoon in summer."], a: [["rains"]] },
-      { parts: ["Look! It ", " (rain) now."], a: [["is raining"]] },
-      { parts: ["I ", " (not/wear) a coat in summer."], a: [["don't wear", "do not wear"]] },
-      { parts: ["My sister ", " (wear) a scarf today."], a: [["is wearing"]] },
-      { parts: ["What ", " you usually ", " (wear) in winter?"], a: [["do"], ["wear"]] },
-      { parts: ["They ", " (not/walk) in the rain now."], a: [["aren't walking", "are not walking"]] }
-    ] },
-  ex4: [
-    { answer: "It is warm all year.", a: ["what is the weather like in holguin", "how is the weather in your city"] },
-    { answer: "Almost every afternoon.", a: ["when does it rain in summer", "how often does it rain in summer"] },
-    { answer: "I wear jeans, a sweatshirt and sneakers.", a: ["what do you wear in winter"] },
-    { answer: "Yes, the wind is blowing.", a: ["is the wind blowing"] },
-    { answer: "Because she doesn't like the cold.", a: ["why is your sister wearing a scarf"] },
-    { answer: "We are walking to the park.", a: ["where are you walking to", "where are you going"] }
-  ],
-  ex5: { prompt: "Describe the weather and the clothes people wear in your city.",
-    bullets: ["what the weather is like in general", "the seasons, what you usually wear in each one, today's weather, and what you and another person are wearing right now", "your opinion of the climate"],
-    include: ["3 uses of to be", "4 verbs in the present simple", "2 present continuous", "4 clothing words", "3 weather words", "1 sentence with because"] }
+  include: ["3 uses of to be", "4 verbs in the present simple", "1 present continuous", "2 adjectives", "1 sentence with because", "1 question or request"]
 }
 ];
 
-/* ---------- state (localStorage) ---------- */
-var LS_KEY = "guias-ingles-v1";
-var state = { answers: {}, checked: {} };
-try { var raw = localStorage.getItem(LS_KEY); if (raw) state = JSON.parse(raw); } catch (e) { state = { answers: {}, checked: {} }; }
-function saveState(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
-function getA(g, k){ return state.answers["g" + g + ":" + k] || ""; }
-function setA(g, k, v){ state.answers["g" + g + ":" + k] = v; saveState(); }
+/* ---------- unified section list ---------- */
+var SECTIONS = [
+  { id: READING.id, nav: READING.nav, title: READING.title, sub: READING.sub, kind: "reading", data: READING },
+  { id: VOCAB.id, nav: VOCAB.nav, title: VOCAB.title, sub: VOCAB.sub, kind: "match", data: VOCAB }
+];
+GRAMMAR.forEach(function(g){ SECTIONS.push({ id: g.id, nav: g.nav, title: g.title, sub: g.sub, kind: g.kind, data: g }); });
 
-/* Migrate old single-box 1B answers ("1b-i") to one box per thing ("1b-i-b"). Runs once. */
-function splitForBoxes(s, n){
-  var t = (s || "").trim();
-  if (!t) return [];
-  var parts = t.split(/\s*\/\s*|,\s*/).map(function(x){ return x.trim(); }).filter(Boolean);
-  if (parts.length < n) parts = t.split(/\s+/).filter(Boolean);
-  if (parts.length <= n) return parts;
-  var out = parts.slice(0, n - 1);
-  out.push(parts.slice(n - 1).join(" "));
-  return out;
-}
-(function migrate1b(){
-  var changed = false;
-  GUIDES.forEach(function(g){
-    g.ex1b.forEach(function(it, i){
-      var oldKey = "g" + g.id + ":1b-" + i;
-      if (state.answers[oldKey] === undefined) return;
-      var old = state.answers[oldKey];
-      delete state.answers[oldKey];
-      changed = true;
-      if (it.need <= 1){ state.answers["g" + g.id + ":1b-" + i + "-0"] = old; return; }
-      splitForBoxes(old, it.need).forEach(function(p, b){
-        state.answers["g" + g.id + ":1b-" + i + "-" + b] = p;
-      });
-    });
-  });
-  if (changed) saveState();
-})();
-
-/* ---------- evaluation ---------- */
-/* boxes: one answer per box; ok when enough distinct keys were found across boxes */
-function eval1b(g, item, boxes){
-  var used = {}, found = 0, boxOk = [];
-  boxes.forEach(function(user){
-    var hay = normPad(user), matched = false;
-    item.keys.forEach(function(k){
-      if (!used[k] && hay.indexOf(normPad(k)) !== -1){ used[k] = true; found++; matched = true; }
-    });
-    boxOk.push(matched);
-  });
-  return { ok: found >= item.need, correct: item.correct, detail: found + " de " + item.need + " necesarios", boxOk: boxOk };
-}
-function evalText(user, accepted){
-  var u = norm(user);
-  if (!u) return { ok: false };
-  for (var i = 0; i < accepted.length; i++) if (u === norm(accepted[i])) return { ok: true };
-  return { ok: false };
-}
-/* returns { total, correct, units: [ {sec, label, user, correct, ok, topic} ] } */
-function evaluateGuide(g){
-  var units = [];
-  g.ex1a.forEach(function(it, i){
-    var u = getA(g.id, "1a-" + i);
-    units.push({ sec: "1A", label: "1A-" + String.fromCharCode(97 + i), user: u === "T" ? "True" : (u === "F" ? "False" : ""), correct: it.a === "T" ? "True" : "False", ok: u === it.a, topic: "Comprensión de lectura (True/False)", stmt: it.s });
-  });
-  g.ex1b.forEach(function(it, i){
-    var boxes = [];
-    for (var b = 0; b < it.need; b++) boxes.push(getA(g.id, "1b-" + i + "-" + b));
-    var r = eval1b(g, it, boxes);
-    units.push({ sec: "1B", label: "1B-" + (i + 1), user: boxes.join(" | "), correct: it.correct, ok: r.ok, topic: "Extraer información del texto", stmt: it.q, boxOk: r.boxOk });
-  });
-  g.ex1c.words.forEach(function(it, i){
-    var u = getA(g.id, "1c-" + i);
-    var mean = ""; g.ex1c.options.forEach(function(o){ if (o[0] === it.a) mean = o[1]; });
-    units.push({ sec: "1C", label: "1C-" + (i + 1), user: u, correct: it.a + ") " + mean, ok: u === it.a, topic: "Vocabulario (matching)", stmt: it.w });
-  });
-  function blanks(sec, items, topic){
-    items.forEach(function(it, i){
-      var letter = String.fromCharCode(97 + i);
-      it.a.forEach(function(acc, b){
-        var u = getA(g.id, sec + "-" + i + "-" + b);
-        var r = evalText(u, acc);
-        units.push({ sec: sec, label: sec + "-" + letter + (it.a.length > 1 ? " (" + (b + 1) + ")" : ""), user: u, correct: acc.join(" / "), ok: r.ok, topic: topic, stmt: it.parts.join(" ___ ") });
-      });
-    });
+function sectionTotal(sec){
+  if (sec.kind === "reading") return sec.data.ex1a.length;
+  if (sec.kind === "match"){
+    var t = 0; sec.data.groups.forEach(function(g){ t += g.words.length; }); return t;
   }
-  blanks("ex2", g.ex2.items, g.ex2.topic);
-  blanks("ex3", g.ex3.items, g.ex3.topic);
-  g.ex4.forEach(function(it, i){
-    var u = getA(g.id, "ex4-" + i), r = evalText(u, it.a);
-    units.push({ sec: "ex4", label: "4-" + String.fromCharCode(97 + i), user: u, correct: it.a.join(" / "), ok: r.ok, topic: "Formar preguntas (question words)", stmt: it.answer });
-  });
-  var correct = units.filter(function(u){ return u.ok; }).length;
-  return { total: units.length, correct: correct, units: units };
+  if (sec.kind === "fill-select" || sec.kind === "fill-text"){
+    var t2 = 0; sec.data.items.forEach(function(it){ t2 += it.a.length; }); return t2;
+  }
+  if (sec.kind === "question") return sec.data.items.length;
+  if (sec.kind === "extract"){
+    var t3 = 0; sec.data.items.forEach(function(it){ t3 += it.need; }); return t3;
+  }
+  return 0;
+}
+var TOTAL_MAX = 0;
+SECTIONS.forEach(function(s){ if (s.kind !== "writing") TOTAL_MAX += sectionTotal(s); });
+
+/* ---------- storage ---------- */
+var ANS = {};
+var CHECKED = {};
+try { ANS = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch(e){ ANS = {}; }
+try { CHECKED = JSON.parse(localStorage.getItem(LS_KEY + ":checked") || "{}") || {}; } catch(e){ CHECKED = {}; }
+function saveAns(){ try { localStorage.setItem(LS_KEY, JSON.stringify(ANS)); } catch(e){} }
+function saveChecked(){ try { localStorage.setItem(LS_KEY + ":checked", JSON.stringify(CHECKED)); } catch(e){} }
+function optDef(group, letter){
+  var found = null;
+  group.options.forEach(function(o){ if (o[0] === letter) found = o[1]; });
+  return found;
+}
+function prettyQuestion(a0){ return a0.charAt(0).toUpperCase() + a0.slice(1) + "?"; }
+
+/* ---------- grading (pure: answers in ANS, data in SECTIONS) ---------- */
+function gradeSection(sec){
+  var score = 0, total = sectionTotal(sec), errors = [], items = [];
+  function pushItem(id, label, userText, correctText, ok){
+    items.push({ id: id, label: label, user: userText, correct: correctText, ok: ok });
+    if (!ok) errors.push({ label: label, user: userText, correct: correctText });
+    if (ok) score += 1;
+  }
+  if (sec.kind === "reading"){
+    sec.data.ex1a.forEach(function(it, i){
+      var u = ANS[sec.id + ":tf-" + i] || "";
+      pushItem("tf-" + i, it.s, u === "" ? "(sin responder)" : (u === "T" ? "Verdadero" : "Falso"),
+        it.a === "T" ? "Verdadero" : "Falso", u === it.a);
+    });
+  } else if (sec.kind === "match"){
+    sec.data.groups.forEach(function(g, gi){
+      g.words.forEach(function(wd, i){
+        var key = sec.id + ":m-" + gi + "-" + i;
+        var u = ANS[key] || "";
+        pushItem("m-" + gi + "-" + i, wd.w + " (" + g.name + ")", u === "" ? "(sin responder)" : (u + " — " + (optDef(g, u) || "?")),
+          wd.a + " — " + optDef(g, wd.a), u === wd.a);
+      });
+    });
+  } else if (sec.kind === "fill-select" || sec.kind === "fill-text"){
+    sec.data.items.forEach(function(it, i){
+      var blanksOk = 0, userParts = [], correctParts = [];
+      it.a.forEach(function(acc, b){
+        var u = ANS[sec.id + ":f-" + i + "-" + b] || "";
+        var okB = acc.some(function(a){ return norm(u) === norm(a); });
+        if (okB) blanksOk++;
+        userParts.push(u === "" ? "(vacío)" : u);
+        correctParts.push(acc[0]);
+      });
+      var allOk = blanksOk === it.a.length;
+      score += blanksOk;
+      items.push({ id: "f-" + i, label: displayFill(it.parts), user: userParts.join(" / "), correct: correctParts.join(" / "), ok: allOk });
+      if (!allOk) errors.push({ label: displayFill(it.parts), user: userParts.join(" / "), correct: correctParts.join(" / ") });
+    });
+    return { score: score, total: total, errors: errors, items: items };
+  } else if (sec.kind === "question"){
+    sec.data.items.forEach(function(it, i){
+      var u = ANS[sec.id + ":q-" + i] || "";
+      var ok = it.a.some(function(a){ return norm(u) === norm(a); });
+      pushItem("q-" + i, "Respuesta: " + it.answer, u === "" ? "(sin responder)" : u, prettyQuestion(it.a[0]), ok);
+    });
+  } else if (sec.kind === "extract"){
+    sec.data.items.forEach(function(it, i){
+      var used = {}, found = 0, boxOk = [], boxVals = [];
+      for (var b = 0; b < it.need; b++){
+        var val = ANS[sec.id + ":x-" + i + "-" + b] || "";
+        boxVals.push(val === "" ? "(vacío)" : val);
+        var hay = normPad(val), matched = false;
+        it.groups.forEach(function(g, gi){
+          if (used[gi]) return;
+          for (var k = 0; k < g.length; k++){
+            if (hay.indexOf(normPad(g[k])) !== -1){ used[gi] = true; found++; matched = true; break; }
+          }
+        });
+        boxOk.push(matched);
+      }
+      var okItem = found >= it.need;
+      score += Math.min(found, it.need);
+      items.push({ id: "x-" + i, label: it.q, user: boxVals.join(" | "), correct: it.correct, ok: okItem, boxOk: boxOk });
+      if (!okItem) errors.push({ label: it.q, user: boxVals.join(" | "), correct: it.correct });
+    });
+    return { score: score, total: total, errors: errors, items: items };
+  }
+  return { score: score, total: total, errors: errors, items: items };
 }
 
-/* ---------- rendering ---------- */
-var app = document.getElementById("app");
-var nav = document.getElementById("nav");
-nav.innerHTML = GUIDES.map(function(g){ return '<a href="#g' + g.id + '">' + esc(g.short) + '</a>'; }).join("");
-
-function renderGuide(g){
-  var h = '<section class="guide" id="g' + g.id + '">';
-  h += '<h2>' + esc(g.title) + '</h2><span class="score zero" id="score-' + g.id + '">Sin comprobar</span>';
-  h += '<details class="reading" open><summary>📖 Lectura (toca para ocultar / mostrar)</summary>';
-  g.reading.forEach(function(p){ h += '<p>' + esc(p) + '</p>'; });
-  h += '</details>';
-
-  /* 1A */
-  h += '<div class="ex"><h3>Ejercicio 1A — True / False</h3><p class="hint">Toca <b>T</b> (True) o <b>F</b> (False) para cada frase.</p>';
-  g.ex1a.forEach(function(it, i){
-    var v = getA(g.id, "1a-" + i);
-    h += '<div class="item" data-item="1a-' + i + '"><div class="q">' + String.fromCharCode(97 + i) + ') ' + esc(it.s) + '</div>'
-      + '<div class="tf"><button type="button" data-tf="1a-' + i + '" data-val="T" class="' + (v === "T" ? "sel-t" : "") + '">T</button>'
-      + '<button type="button" data-tf="1a-' + i + '" data-val="F" class="' + (v === "F" ? "sel-f" : "") + '">F</button></div>'
-      + '<div class="fb"></div></div>';
-  });
-  h += '</div>';
-
-  /* 1B: one box per thing to extract (need boxes); short ones side by side */
-  h += '<div class="ex"><h3>Ejercicio 1B — Extract from the text</h3><p class="hint">Escribe tus respuestas con palabras del texto. Una cosa por cuadro. Se aceptan todas las respuestas válidas.</p>';
-  g.ex1b.forEach(function(it, i){
-    var boxesHtml = "";
-    for (var b = 0; b < it.need; b++){
-      boxesHtml += '<input type="text" data-key="1b-' + i + '-' + b + '" value="' + esc(getA(g.id, "1b-" + i + "-" + b)) + '" placeholder="' + (it.need > 1 ? (b + 1) : "Escribe aquí…") + '" autocapitalize="off" autocomplete="off">';
+/* ---------- render ---------- */
+function renderNav(){
+  var h = "";
+  SECTIONS.forEach(function(s){ h += '<a href="#sec-' + s.id + '">' + esc(s.nav) + '</a>'; });
+  document.getElementById("nav").innerHTML = h;
+}
+function tfButtons(sec, i){
+  var v = ANS[sec.id + ":tf-" + i] || "";
+  return '<span class="tf"><button type="button" data-tf="' + sec.id + ":tf-" + i + ':T" class="' + (v === "T" ? "sel-t" : "") + '">V</button>' +
+    '<button type="button" data-tf="' + sec.id + ":tf-" + i + ':F" class="' + (v === "F" ? "sel-f" : "") + '">F</button></span>';
+}
+function fillControls(sec, i, it){
+  var h = "";
+  var n = it.a.length;
+  for (var b = 0; b < n; b++){
+    h += esc(it.parts[b] || "");
+    var key = sec.id + ":f-" + i + "-" + b;
+    var val = ANS[key] || "";
+    if (sec.kind === "fill-select"){
+      h += '<select data-k="' + key + '"><option value="">—</option>';
+      sec.data.bank.forEach(function(op){
+        h += '<option value="' + esc(op) + '"' + (val === op ? " selected" : "") + '>' + esc(op) + '</option>';
+      });
+      h += '</select>';
+    } else {
+      h += '<input type="text" class="blank" data-k="' + key + '" value="' + esc(val) + '" autocomplete="off">';
     }
-    h += '<div class="item" data-item="1b-' + i + '"><div class="q">' + (i + 1) + ') ' + esc(it.q) + '</div>'
-      + (it.need > 1 ? '<div class="boxes">' + boxesHtml + '</div>' : boxesHtml)
-      + '<div class="fb"></div></div>';
-  });
-  h += '</div>';
-
-  /* 1C */
-  h += '<div class="ex"><h3>Ejercicio 1C — Match</h3><p class="hint">Elige la letra del significado correcto para cada palabra.</p>';
-  h += '<div class="opts"><b>Significados:</b>' + g.ex1c.options.map(function(o){ return esc(o[0]) + ') ' + esc(o[1]); }).join('<br>') + '</div>';
-  h += '<table class="match-table">';
-  g.ex1c.words.forEach(function(it, i){
-    var v = getA(g.id, "1c-" + i);
-    h += '<tr class="item" data-item="1c-' + i + '"><td>' + (i + 1) + '. ' + esc(it.w) + '</td><td><select class="match" data-key="1c-' + i + '"><option value="">— elige —</option>'
-      + ["a","b","c","d","e","f"].map(function(l){ return '<option value="' + l + '"' + (v === l ? " selected" : "") + '>' + l + '</option>'; }).join("")
-      + '</select></td></tr><tr class="item-fb" data-fb="1c-' + i + '"><td colspan="2"><div class="fb" style="display:none"></div></td></tr>';
-  });
-  h += '</table></div>';
-
-  /* Ex2 */
-  var ex2hint = g.ex2.type === "select" ? "Elige la palabra correcta del banco." : "Escribe la forma -ing del verbo.";
-  h += '<div class="ex"><h3>Ejercicio 2</h3><p class="hint">' + ex2hint + '</p>';
-  if (g.ex2.type === "select") h += '<div class="opts"><b>Banco de palabras:</b> ' + g.ex2.bank.map(esc).join(' · ') + '</div>';
-  g.ex2.items.forEach(function(it, i){
-    var letter = String.fromCharCode(97 + i);
-    h += '<div class="item" data-item="ex2-' + i + '"><div class="q">' + letter + ') ';
-    it.parts.forEach(function(p, pi){
-      h += esc(p);
-      if (pi < it.a.length){
-        if (g.ex2.type === "select"){
-          var v = getA(g.id, "ex2-" + i + "-" + pi);
-          h += '<select data-key="ex2-' + i + '-' + pi + '"><option value="">—</option>'
-            + g.ex2.bank.map(function(b){ return '<option value="' + esc(b) + '"' + (v === b ? " selected" : "") + '>' + esc(b) + '</option>'; }).join("") + '</select>';
-        } else {
-          h += '<input type="text" class="blank" data-key="ex2-' + i + '-' + pi + '" value="' + esc(getA(g.id, "ex2-" + i + "-" + pi)) + '" autocapitalize="off" autocomplete="off">';
-        }
-      }
-    });
-    h += '</div><div class="fb"></div></div>';
-  });
-  h += '</div>';
-
-  /* Ex3 */
-  h += '<div class="ex"><h3>Ejercicio 3 — Present simple / present continuous</h3><p class="hint">Completa con el verbo en present simple o present continuous. Se aceptan las formas contraídas y completas (don\'t speak / do not speak).</p>';
-  g.ex3.items.forEach(function(it, i){
-    var letter = String.fromCharCode(97 + i);
-    h += '<div class="item" data-item="ex3-' + i + '"><div class="q">' + letter + ') ';
-    it.parts.forEach(function(p, pi){
-      h += esc(p);
-      if (pi < it.a.length) h += '<input type="text" class="blank" data-key="ex3-' + i + '-' + pi + '" value="' + esc(getA(g.id, "ex3-" + i + "-" + pi)) + '" autocapitalize="off" autocomplete="off">';
-    });
-    h += '</div><div class="fb"></div></div>';
-  });
-  h += '</div>';
-
-  /* Ex4 */
-  h += '<div class="ex"><h3>Ejercicio 4 — Write the question</h3><p class="hint">Escribe la pregunta para cada respuesta.</p>';
-  g.ex4.forEach(function(it, i){
-    var letter = String.fromCharCode(97 + i);
-    h += '<div class="item" data-item="ex4-' + i + '"><div class="q">' + letter + ') ______________? &nbsp;<b>' + esc(it.answer) + '</b></div>'
-      + '<input type="text" data-key="ex4-' + i + '" value="' + esc(getA(g.id, "ex4-" + i)) + '" placeholder="Escribe la pregunta…" autocapitalize="off" autocomplete="off">'
-      + '<div class="fb"></div></div>';
-  });
-  h += '</div>';
-
-  /* Ex5 */
-  var wc = wordCount(getA(g.id, "ex5"));
-  h += '<div class="ex"><h3>Ejercicio 5 — Writing (100–120 palabras)</h3><p class="hint">' + esc(g.ex5.prompt) + '</p>';
-  h += '<ul class="tight">' + g.ex5.bullets.map(function(b){ return '<li>' + esc(b) + '</li>'; }).join("") + '</ul>';
-  h += '<p class="hint">Incluye: ' + g.ex5.include.map(esc).join(' · ') + '</p>';
-  h += '<textarea data-key="ex5" placeholder="Escribe tu texto en inglés aquí…">' + esc(getA(g.id, "ex5")) + '</textarea>';
-  h += '<div class="wc' + (wc >= 100 && wc <= 120 ? " good" : "") + '" id="wc-' + g.id + '">' + wc + ' palabras (objetivo: 100–120)</div>';
-  h += '<p class="hint">Este ejercicio no se corrige solo. Muse lo revisará con el archivo que descargues.</p></div>';
-
-  h += '<div class="guide-foot"><button class="btn btn-primary" data-check="' + g.id + '">✓ Comprobar ' + esc(g.short) + '</button>'
-    + '<button class="btn btn-secondary" data-clear="' + g.id + '">Limpiar respuestas de esta guía</button></div>'
-    + '<div class="result" id="result-' + g.id + '"></div>';
-  h += '</section>';
+  }
+  h += esc(it.parts[n] || "");
   return h;
 }
-
-function renderAll(){
-  app.innerHTML = GUIDES.map(renderGuide).join("");
-  GUIDES.forEach(function(g){ if (state.checked[g.id]) showResult(g, evaluateGuide(g)); });
+function renderSections(){
+  var h = "";
+  SECTIONS.forEach(function(sec){
+    h += '<section class="sec" id="sec-' + sec.id + '">';
+    h += '<h2>' + esc(sec.title) + '</h2><p class="sub">' + esc(sec.sub) + '</p>';
+    if (sec.kind === "reading"){
+      h += '<span class="score zero" id="score-' + sec.id + '">Sin comprobar</span>';
+      h += '<details class="reading"><summary>📖 Leer el texto de Carlos</summary>';
+      sec.data.paragraphs.forEach(function(p){ h += '<p>' + esc(p) + '</p>'; });
+      h += '</details>';
+      h += '<div class="ex"><h3>Comprensión — Verdadero o Falso</h3><p class="hint">Toca V (verdadero) o F (falso).</p>';
+      sec.data.ex1a.forEach(function(it, i){
+        h += '<div class="item" data-item="' + sec.id + ":tf-" + i + '"><div class="q">' + (i + 1) + '. ' + esc(it.s) + '</div>' + tfButtons(sec, i) + '<div class="fb"></div></div>';
+      });
+      h += '</div>';
+    } else if (sec.kind === "match"){
+      h += '<span class="score zero" id="score-' + sec.id + '">Sin comprobar</span>';
+      sec.data.groups.forEach(function(g, gi){
+        h += '<div class="ex"><h3>' + esc(g.name) + '</h3>';
+        h += '<div class="opts"><b>Significados:</b>' + g.options.map(function(o){ return esc(o[0]) + " — " + esc(o[1]); }).join("<br>") + '</div>';
+        h += '<table class="match-table"><tbody>';
+        g.words.forEach(function(wd, i){
+          var key = sec.id + ":m-" + gi + "-" + i;
+          var v = ANS[key] || "";
+          h += '<tr class="item" data-item="' + sec.id + ":m-" + gi + "-" + i + '"><td>' + esc(wd.w) + '</td><td><select class="match" data-k="' + key + '"><option value="">— elige —</option>';
+          g.options.forEach(function(o){
+            h += '<option value="' + esc(o[0]) + '"' + (v === o[0] ? " selected" : "") + '>' + esc(o[0]) + ' — ' + esc(o[1]) + '</option>';
+          });
+          h += '</select><div class="fb"></div></td></tr>';
+        });
+        h += '</tbody></table></div>';
+      });
+    } else if (sec.kind === "fill-select" || sec.kind === "fill-text"){
+      h += '<span class="score zero" id="score-' + sec.id + '">Sin comprobar</span>';
+      h += '<div class="ex"><p class="hint">Completa cada hueco.</p>';
+      sec.data.items.forEach(function(it, i){
+        h += '<div class="item" data-item="' + sec.id + ":f-" + i + '"><div class="q">' + (i + 1) + '. ' + fillControls(sec, i, it) + '</div><div class="fb"></div></div>';
+      });
+      h += '</div>';
+    } else if (sec.kind === "question"){
+      h += '<span class="score zero" id="score-' + sec.id + '">Sin comprobar</span>';
+      h += '<div class="ex"><p class="hint">Escribe la pregunta en inglés para cada respuesta.</p>';
+      sec.data.items.forEach(function(it, i){
+        var v = ANS[sec.id + ":q-" + i] || "";
+        h += '<div class="item" data-item="' + sec.id + ":q-" + i + '"><div class="q">' + (i + 1) + '. ' + esc(it.answer) + '</div>';
+        if (it.ctx) h += '<div class="ctx">' + esc(it.ctx) + '</div>';
+        h += '<input type="text" data-k="' + sec.id + ":q-" + i + '" value="' + esc(v) + '" placeholder="Escribe la pregunta…" autocomplete="off"><div class="fb"></div></div>';
+      });
+      h += '</div>';
+    } else if (sec.kind === "extract"){
+      h += '<span class="score zero" id="score-' + sec.id + '">Sin comprobar</span>';
+      h += '<div class="ex"><p class="hint">Una cosa por cuadro, en el orden que quieras.</p>';
+      sec.data.items.forEach(function(it, i){
+        h += '<div class="item" data-item="' + sec.id + ":x-" + i + '"><div class="q">' + (i + 1) + '. ' + esc(it.q) + ' (' + it.need + ')</div><div class="boxes">';
+        for (var b = 0; b < it.need; b++){
+          var key = sec.id + ":x-" + i + "-" + b;
+          var val = ANS[key] || "";
+          h += '<input type="text" data-k="' + key + '" value="' + esc(val) + '" placeholder="' + (it.need > 1 ? (b + 1) : "Escribe aquí") + '" autocomplete="off">';
+        }
+        h += '</div><div class="fb"></div></div>';
+      });
+      h += '</div>';
+    } else if (sec.kind === "writing"){
+      var txt = ANS["writing:text"] || "";
+      var wc = wordCount(txt);
+      h += '<div class="ex"><p class="hint">' + esc(sec.data.prompt) + ' Usa a Carlos como modelo.</p>';
+      h += '<p><b>Incluye:</b></p><ul class="tight">' + sec.data.bullets.map(function(b){ return "<li>" + esc(b) + "</li>"; }).join("") + '</ul>';
+      h += '<p><b>La redacción debe tener:</b> ' + sec.data.include.map(esc).join(" · ") + '.</p>';
+      h += '<textarea data-k="writing:text" placeholder="Write here…">' + esc(txt) + '</textarea>';
+      h += '<div class="wc' + (wc >= 100 && wc <= 120 ? " good" : "") + '" id="wc">' + wc + ' palabras (meta: 100–120)</div>';
+      h += '<p class="hint">No se corrige sola: Muse la revisará cuando le envíes el archivo descargado.</p></div>';
+    }
+    if (sec.kind !== "writing"){
+      h += '<div class="sec-foot"><button class="btn btn-primary" data-check="' + sec.id + '">Comprobar</button></div>';
+      h += '<div class="result" id="result-' + sec.id + '"></div>';
+    }
+    h += '</section>';
+  });
+  document.getElementById("app").innerHTML = h;
 }
 
-function showResult(g, res){
-  var badge = document.getElementById("score-" + g.id);
-  badge.textContent = "Puntuación: " + res.correct + " / " + res.total;
-  badge.classList.remove("zero");
-  var pct = res.total ? res.correct / res.total : 0;
-  var msg = document.getElementById("result-" + g.id);
-  msg.textContent = "Tu resultado: " + res.correct + " de " + res.total + " correctas (" + Math.round(pct * 100) + "%)." + (pct >= 0.8 ? " ¡Muy bien! 🎉" : pct >= 0.5 ? " Bien, pero hay cosas que repasar." : " Hay que repasar esta guía.");
-  msg.className = "result " + (pct >= 0.8 ? "good" : "mid");
-  /* mark each item */
-  var byItem = {};
-  res.units.forEach(function(u){
-    var letter = u.label.split("-")[1];
-    var itemKey;
-    if (u.sec === "ex2" || u.sec === "ex3" || u.sec === "ex4") {
-      itemKey = u.sec + "-" + (letter.charCodeAt(0) - 97);
-    } else if (u.sec === "1A") {
-      itemKey = "1a-" + (letter.charCodeAt(0) - 97);
-    } else {
-      itemKey = u.sec.toLowerCase() + "-" + (parseInt(letter, 10) - 1);
-    }
-    if (!byItem[itemKey]) byItem[itemKey] = { ok: true, texts: [] };
-    if (!u.ok) byItem[itemKey].ok = false;
-    byItem[itemKey].texts.push(u.label + ": " + u.correct);
+/* ---------- check / mark ---------- */
+function updateTotal(){
+  var s = 0, n = 0;
+  SECTIONS.forEach(function(sec){
+    if (sec.kind === "writing") return;
+    if (CHECKED[sec.id]){ s += CHECKED[sec.id].score; n++; }
   });
-  Object.keys(byItem).forEach(function(k){
-    var el = app.querySelector('[data-item="' + k + '"]');
+  document.getElementById("total").textContent = "Total: " + s + " / " + TOTAL_MAX + (n ? " (" + n + " de 9 secciones comprobadas)" : "");
+}
+function checkSection(id, silent){
+  var sec = null;
+  SECTIONS.forEach(function(s){ if (s.id === id) sec = s; });
+  if (!sec || sec.kind === "writing") return;
+  var res = gradeSection(sec);
+  CHECKED[id] = { score: res.score, total: res.total };
+  saveChecked();
+  var badge = document.getElementById("score-" + id);
+  badge.textContent = res.score + " / " + res.total;
+  badge.classList.remove("zero");
+  var line = document.getElementById("result-" + id);
+  line.textContent = res.score === res.total ? "¡Perfecto! " + res.score + " / " + res.total : res.score + " / " + res.total + " — revisa los errores en rojo.";
+  line.className = "result " + (res.score === res.total ? "good" : "mid");
+  res.items.forEach(function(it){
+    var el = document.querySelector('[data-item="' + id + ":" + it.id + '"]');
     if (!el) return;
     el.classList.remove("ok", "bad");
-    el.classList.add(byItem[k].ok ? "ok" : "bad");
+    el.classList.add(it.ok ? "ok" : "bad");
     var fb = el.querySelector(".fb");
-    if (fb) fb.textContent = "Respuesta(s) correcta(s): " + byItem[k].texts.join(" · ");
-    var fbRow = app.querySelector('[data-fb="' + k + '"] .fb');
-    if (fbRow) {
-      fbRow.textContent = "Respuesta correcta: " + byItem[k].texts.join(" · ");
-      fbRow.style.display = "block";
-      fbRow.style.background = byItem[k].ok ? "#dcfce7" : "#fee2e2";
-      fbRow.style.color = byItem[k].ok ? "#14532d" : "#7f1d1d";
-      fbRow.style.padding = "8px 10px";
-      fbRow.style.borderRadius = "8px";
-      fbRow.style.fontSize = "14px";
-      fbRow.style.marginTop = "6px";
+    if (fb) fb.textContent = "Respuesta correcta: " + it.correct;
+    if (sec.kind === "extract" && it.boxOk){
+      var boxes = el.querySelectorAll(".boxes input[type=text]");
+      for (var b = 0; b < boxes.length; b++){
+        boxes[b].classList.remove("box-ok", "box-bad");
+        boxes[b].classList.add(it.boxOk[b] ? "box-ok" : "box-bad");
+      }
     }
   });
-  /* 1B: colour each box on its own (green = that box holds a valid answer) */
-  res.units.forEach(function(u){
-    if (u.sec !== "1B" || !u.boxOk) return;
-    var idx = parseInt(u.label.split("-")[1], 10) - 1;
-    var el = app.querySelector('[data-item="1b-' + idx + '"]');
-    if (!el) return;
-    el.querySelectorAll("input").forEach(function(inp, b){
-      inp.classList.remove("box-ok", "box-bad");
-      inp.classList.add(u.boxOk[b] ? "box-ok" : "box-bad");
+  updateTotal();
+}
+
+/* ---------- txt download ---------- */
+function buildTxt(){
+  var fecha = new Date();
+  var fstr = fecha.toLocaleDateString("es-ES") + " " + fecha.toLocaleTimeString("es-ES");
+  var L = [];
+  L.push("SUPER GUÍA DE INGLÉS — RESULTADOS (texto: Carlos Pérez)");
+  L.push("Fecha: " + fstr);
+  var tot = 0, totMax = 0, checkedN = 0;
+  SECTIONS.forEach(function(sec){
+    if (sec.kind === "writing") return;
+    totMax += sectionTotal(sec);
+    if (CHECKED[sec.id]){ tot += CHECKED[sec.id].score; checkedN++; }
+  });
+  L.push("Total: " + tot + " / " + totMax + " (" + checkedN + " de 9 secciones comprobadas)");
+  L.push("");
+  SECTIONS.forEach(function(sec){
+    if (sec.kind === "writing") return;
+    var res = gradeSection(sec);
+    var done = !!CHECKED[sec.id];
+    L.push("== " + sec.title + " — " + (done ? (res.score + " / " + res.total) : "sin comprobar") + " ==");
+    res.items.forEach(function(it, i){
+      var mark = done ? (it.ok ? "✓" : "✗") : "·";
+      L.push("  " + (i + 1) + ". " + it.label);
+      L.push("     Tu respuesta: " + it.user);
+      L.push("     Correcta: " + it.correct + "  " + mark);
+    });
+    L.push("");
+  });
+  L.push("== ÁREAS DÉBILES (solo errores de secciones comprobadas) ==");
+  var weak = [];
+  SECTIONS.forEach(function(sec){
+    if (sec.kind === "writing" || !CHECKED[sec.id]) return;
+    gradeSection(sec).errors.forEach(function(e){
+      weak.push("- [" + sec.title + "] " + e.label + " → Correcta: " + e.correct + " (tú: " + e.user + ")");
     });
   });
+  if (weak.length === 0) L.push("¡Sin errores! Todo correcto (o nada comprobado todavía).");
+  else weak.forEach(function(w){ L.push(w); });
+  L.push("");
+  var wtxt = ANS["writing:text"] || "";
+  L.push("== REDACCIÓN FINAL (" + wordCount(wtxt) + " palabras) ==");
+  L.push(wtxt === "" ? "(vacía)" : wtxt);
+  L.push("");
+  L.push("Fin del archivo. Envíale este archivo a Muse para que te ejercite en lo que falló y revise tu redacción.");
+  return L.join("\n");
 }
-
-function checkGuide(gid){
-  var g = GUIDES.find(function(x){ return x.id === gid; });
-  var res = evaluateGuide(g);
-  state.checked[gid] = true; saveState();
-  showResult(g, res);
-  document.getElementById("result-" + gid).scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function clearGuide(gid){
-  if (!confirm("¿Borrar todas las respuestas de la Guía " + gid + "?")) return;
-  Object.keys(state.answers).forEach(function(k){ if (k.indexOf("g" + gid + ":") === 0) delete state.answers[k]; });
-  delete state.checked[gid]; saveState();
-  renderAll();
+function downloadTxt(){
+  var blob = new Blob([buildTxt()], { type: "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "resultados-super-guia-ingles.txt";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
 
 /* ---------- events ---------- */
-app.addEventListener("input", function(e){
-  var t = e.target;
-  if (t.dataset && t.dataset.key){
-    var sec = t.closest("section.guide");
-    var gid = sec ? parseInt(sec.id.replace("g", ""), 10) : 0;
-    setA(gid, t.dataset.key, t.value);
-    if (t.dataset.key === "ex5"){
-      var wc = wordCount(t.value);
-      var el = document.getElementById("wc-" + gid);
-      el.textContent = wc + " palabras (objetivo: 100–120)";
-      el.classList.toggle("good", wc >= 100 && wc <= 120);
+document.getElementById("app").addEventListener("input", function(ev){
+  var t = ev.target;
+  var k = t.getAttribute && t.getAttribute("data-k");
+  if (k){ ANS[k] = t.value; saveAns(); }
+  if (k === "writing:text"){
+    var wc = wordCount(t.value);
+    var wEl = document.getElementById("wc");
+    if (wEl){ wEl.textContent = wc + " palabras (meta: 100–120)"; wEl.className = "wc" + (wc >= 100 && wc <= 120 ? " good" : ""); }
+  }
+});
+document.getElementById("app").addEventListener("change", function(ev){
+  var t = ev.target;
+  var k = t.getAttribute && t.getAttribute("data-k");
+  if (k && t.tagName === "SELECT"){ ANS[k] = t.value; saveAns(); }
+});
+document.getElementById("app").addEventListener("click", function(ev){
+  var t = ev.target;
+  var tf = t.getAttribute && t.getAttribute("data-tf");
+  if (tf){
+    var parts = tf.split(":");
+    var key = parts[0] + ":" + parts[1];
+    ANS[key] = parts[2];
+    saveAns();
+    var item = t.closest(".item");
+    if (item){
+      item.querySelectorAll(".tf button").forEach(function(b){ b.classList.remove("sel-t", "sel-f"); });
+      t.classList.add(parts[2] === "T" ? "sel-t" : "sel-f");
     }
+    return;
   }
+  var chk = t.getAttribute && t.getAttribute("data-check");
+  if (chk) checkSection(chk, false);
 });
-app.addEventListener("change", function(e){
-  var t = e.target;
-  if (t.dataset && t.dataset.key){
-    var sec = t.closest("section.guide");
-    var gid = sec ? parseInt(sec.id.replace("g", ""), 10) : 0;
-    setA(gid, t.dataset.key, t.value);
-  }
-});
-app.addEventListener("click", function(e){
-  var t = e.target;
-  if (t.dataset && t.dataset.tf){
-    var sec = t.closest("section.guide");
-    var gid = parseInt(sec.id.replace("g", ""), 10);
-    setA(gid, t.dataset.tf, t.dataset.val);
-    var wrap = t.parentElement;
-    wrap.querySelectorAll("button").forEach(function(b){ b.classList.remove("sel-t", "sel-f"); });
-    t.classList.add(t.dataset.val === "T" ? "sel-t" : "sel-f");
-  }
-  if (t.dataset && t.dataset.check) checkGuide(parseInt(t.dataset.check, 10));
-  if (t.dataset && t.dataset.clear) clearGuide(parseInt(t.dataset.clear, 10));
-});
-
-/* ---------- download report (.txt) ---------- */
-function buildReport(){
-  var now = new Date();
-  var lines = [];
-  lines.push("RESULTADOS — GUÍAS DE INGLÉS");
-  lines.push("Alumno: Alain");
-  lines.push("Fecha: " + now.toLocaleDateString("es-ES") + " " + now.toLocaleTimeString("es-ES"));
-  lines.push("");
-  var totalC = 0, totalT = 0, weak = {};
-  GUIDES.forEach(function(g){
-    var res = evaluateGuide(g);
-    totalC += res.correct; totalT += res.total;
-    lines.push("==================================================");
-    lines.push(g.title.toUpperCase());
-    lines.push("Puntuación: " + res.correct + " / " + res.total + " (" + Math.round(res.total ? res.correct / res.total * 100 : 0) + "%)");
-    lines.push("--------------------------------------------------");
-    res.units.forEach(function(u){
-      lines.push("[" + u.label + "] " + (u.stmt || ""));
-      lines.push("    Tu respuesta: " + (u.user === "" ? "(sin responder)" : u.user));
-      lines.push("    Correcta:     " + u.correct);
-      lines.push("    Resultado:    " + (u.ok ? "CORRECTA" : "INCORRECTA"));
-      if (!u.ok){ weak[u.topic] = (weak[u.topic] || 0) + 1; }
-    });
-    var w = getA(g.id, "ex5");
-    var wc = wordCount(w);
-    lines.push("");
-    lines.push("[Ejercicio 5 — Writing] (" + wc + " palabras, objetivo 100–120) — sin corregir automáticamente:");
-    lines.push(w === "" ? "(sin escribir)" : w);
-    lines.push("");
-  });
-  lines.push("==================================================");
-  lines.push("TOTAL GENERAL: " + totalC + " / " + totalT + " (" + Math.round(totalT ? totalC / totalT * 100 : 0) + "%)");
-  lines.push("");
-  lines.push("ÁREAS DÉBILES (temas con errores):");
-  var keys = Object.keys(weak);
-  if (!keys.length) lines.push("- Ninguna: todo correcto. ¡Felicidades!");
-  keys.sort(function(a, b){ return weak[b] - weak[a]; }).forEach(function(k){
-    lines.push("- " + k + ": " + weak[k] + " error(es)");
-  });
-  lines.push("");
-  lines.push("Nota: el Ejercicio 5 (writing) de cada guía no se corrige automáticamente; Muse lo revisará a partir de este archivo.");
-  return lines.join("\n");
-}
-document.getElementById("btn-download").addEventListener("click", function(){
-  var blob = new Blob([buildReport()], { type: "text/plain;charset=utf-8" });
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "resultados-guias-ingles.txt";
-  document.body.appendChild(a); a.click();
-  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
-});
+document.getElementById("btn-download").addEventListener("click", downloadTxt);
 document.getElementById("btn-clear-all").addEventListener("click", function(){
-  if (!confirm("¿Borrar TODAS las respuestas de las 5 guías?")) return;
-  state = { answers: {}, checked: {} }; saveState();
-  renderAll();
+  if (!confirm("¿Borrar todas tus respuestas de la super guía?")) return;
+  try { localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_KEY + ":checked"); } catch(e){}
+  location.reload();
 });
 
-renderAll();
+/* ---------- init ---------- */
+renderNav();
+renderSections();
+Object.keys(CHECKED).forEach(function(id){ checkSection(id, true); });
+updateTotal();
 </script>
 </body>
 </html>
