@@ -50,6 +50,10 @@
   select.match { min-width: 100%; }
   .item.ok input, .item.ok select { border-color: #15803d; background: #f0fdf4; }
   .item.bad input, .item.bad select { border-color: #dc2626; background: #fef2f2; }
+  .boxes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .boxes input[type=text] { flex: 1 1 120px; min-width: 120px; width: auto; }
+  .boxes input[type=text].box-ok { border-color: #15803d; background: #f0fdf4; }
+  .boxes input[type=text].box-bad { border-color: #dc2626; background: #fef2f2; }
   .match-table { width: 100%; border-collapse: collapse; font-size: 15px; }
   .match-table td { padding: 6px 4px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
   .match-table td:first-child { font-weight: 600; width: 34%; }
@@ -437,11 +441,47 @@ function saveState(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state));
 function getA(g, k){ return state.answers["g" + g + ":" + k] || ""; }
 function setA(g, k, v){ state.answers["g" + g + ":" + k] = v; saveState(); }
 
+/* Migrate old single-box 1B answers ("1b-i") to one box per thing ("1b-i-b"). Runs once. */
+function splitForBoxes(s, n){
+  var t = (s || "").trim();
+  if (!t) return [];
+  var parts = t.split(/\s*\/\s*|,\s*/).map(function(x){ return x.trim(); }).filter(Boolean);
+  if (parts.length < n) parts = t.split(/\s+/).filter(Boolean);
+  if (parts.length <= n) return parts;
+  var out = parts.slice(0, n - 1);
+  out.push(parts.slice(n - 1).join(" "));
+  return out;
+}
+(function migrate1b(){
+  var changed = false;
+  GUIDES.forEach(function(g){
+    g.ex1b.forEach(function(it, i){
+      var oldKey = "g" + g.id + ":1b-" + i;
+      if (state.answers[oldKey] === undefined) return;
+      var old = state.answers[oldKey];
+      delete state.answers[oldKey];
+      changed = true;
+      if (it.need <= 1){ state.answers["g" + g.id + ":1b-" + i + "-0"] = old; return; }
+      splitForBoxes(old, it.need).forEach(function(p, b){
+        state.answers["g" + g.id + ":1b-" + i + "-" + b] = p;
+      });
+    });
+  });
+  if (changed) saveState();
+})();
+
 /* ---------- evaluation ---------- */
-function eval1b(g, item, user){
-  var hay = normPad(user), found = 0, missing = [];
-  item.keys.forEach(function(k){ if (hay.indexOf(normPad(k)) !== -1) found++; else missing.push(k); });
-  return { ok: found >= item.need, correct: item.correct, detail: found + " de " + item.need + " necesarios" };
+/* boxes: one answer per box; ok when enough distinct keys were found across boxes */
+function eval1b(g, item, boxes){
+  var used = {}, found = 0, boxOk = [];
+  boxes.forEach(function(user){
+    var hay = normPad(user), matched = false;
+    item.keys.forEach(function(k){
+      if (!used[k] && hay.indexOf(normPad(k)) !== -1){ used[k] = true; found++; matched = true; }
+    });
+    boxOk.push(matched);
+  });
+  return { ok: found >= item.need, correct: item.correct, detail: found + " de " + item.need + " necesarios", boxOk: boxOk };
 }
 function evalText(user, accepted){
   var u = norm(user);
@@ -457,8 +497,10 @@ function evaluateGuide(g){
     units.push({ sec: "1A", label: "1A-" + String.fromCharCode(97 + i), user: u === "T" ? "True" : (u === "F" ? "False" : ""), correct: it.a === "T" ? "True" : "False", ok: u === it.a, topic: "Comprensión de lectura (True/False)", stmt: it.s });
   });
   g.ex1b.forEach(function(it, i){
-    var u = getA(g.id, "1b-" + i), r = eval1b(g, it, u);
-    units.push({ sec: "1B", label: "1B-" + (i + 1), user: u, correct: it.correct, ok: r.ok, topic: "Extraer información del texto", stmt: it.q });
+    var boxes = [];
+    for (var b = 0; b < it.need; b++) boxes.push(getA(g.id, "1b-" + i + "-" + b));
+    var r = eval1b(g, it, boxes);
+    units.push({ sec: "1B", label: "1B-" + (i + 1), user: boxes.join(" | "), correct: it.correct, ok: r.ok, topic: "Extraer información del texto", stmt: it.q, boxOk: r.boxOk });
   });
   g.ex1c.words.forEach(function(it, i){
     var u = getA(g.id, "1c-" + i);
@@ -508,11 +550,15 @@ function renderGuide(g){
   });
   h += '</div>';
 
-  /* 1B */
-  h += '<div class="ex"><h3>Ejercicio 1B — Extract from the text</h3><p class="hint">Escribe tu respuesta con palabras del texto. Se aceptan todas las respuestas válidas.</p>';
+  /* 1B: one box per thing to extract (need boxes); short ones side by side */
+  h += '<div class="ex"><h3>Ejercicio 1B — Extract from the text</h3><p class="hint">Escribe tus respuestas con palabras del texto. Una cosa por cuadro. Se aceptan todas las respuestas válidas.</p>';
   g.ex1b.forEach(function(it, i){
+    var boxesHtml = "";
+    for (var b = 0; b < it.need; b++){
+      boxesHtml += '<input type="text" data-key="1b-' + i + '-' + b + '" value="' + esc(getA(g.id, "1b-" + i + "-" + b)) + '" placeholder="' + (it.need > 1 ? (b + 1) : "Escribe aquí…") + '" autocapitalize="off" autocomplete="off">';
+    }
     h += '<div class="item" data-item="1b-' + i + '"><div class="q">' + (i + 1) + ') ' + esc(it.q) + '</div>'
-      + '<input type="text" data-key="1b-' + i + '" value="' + esc(getA(g.id, "1b-" + i)) + '" placeholder="Escribe aquí…" autocapitalize="off" autocomplete="off">'
+      + (it.need > 1 ? '<div class="boxes">' + boxesHtml + '</div>' : boxesHtml)
       + '<div class="fb"></div></div>';
   });
   h += '</div>';
@@ -638,6 +684,17 @@ function showResult(g, res){
       fbRow.style.fontSize = "14px";
       fbRow.style.marginTop = "6px";
     }
+  });
+  /* 1B: colour each box on its own (green = that box holds a valid answer) */
+  res.units.forEach(function(u){
+    if (u.sec !== "1B" || !u.boxOk) return;
+    var idx = parseInt(u.label.split("-")[1], 10) - 1;
+    var el = app.querySelector('[data-item="1b-' + idx + '"]');
+    if (!el) return;
+    el.querySelectorAll("input").forEach(function(inp, b){
+      inp.classList.remove("box-ok", "box-bad");
+      inp.classList.add(u.boxOk[b] ? "box-ok" : "box-bad");
+    });
   });
 }
 
