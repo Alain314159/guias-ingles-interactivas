@@ -84,7 +84,7 @@
     <button class="btn btn-primary" id="btn-download">⬇ Descargar resultados (.txt)</button>
     <button class="btn btn-danger" id="btn-clear-all">🗑 Limpiar todas las respuestas</button>
   </div>
-  <div class="total" id="total">Total: — / 129</div>
+  <div class="total" id="total">Total: — / 147</div>
   <nav class="nav" id="nav"></nav>
   <main id="app"></main>
   <footer>Super Guía de inglés · Hecho para Alain · Funciona sin internet una vez cargada<br><a href="guias-5.html">¿Prefieres las 5 guías separadas?</a></footer>
@@ -267,9 +267,6 @@ var GRAMMAR = [
     { answer: "He is from Santiago de Cuba.", ctx: "", a: ["where is he from"] },
     { answer: "He lives at 12 Aguilera Street.", ctx: "", a: ["where does he live", "what is his address"] },
     { answer: "His birthday is on June 5th.", ctx: "", a: ["when is his birthday"] },
-    { answer: "His phone number is 5 555 1234.", ctx: "", a: ["what is his phone number"] },
-    { answer: "His email is carlos.perez@example.com.", ctx: "", a: ["what is his email"] },
-    { answer: "Yes, he is single.", ctx: "", a: ["is he single"] },
     { answer: "He is tall and thin, with short black hair and brown eyes.", ctx: "", a: ["what does he look like"] },
     { answer: "He speaks Spanish and English.", ctx: "", a: ["what languages does he speak"] },
     { answer: "He is learning French.", ctx: "", a: ["what is he learning these days", "what is he learning"] },
@@ -279,31 +276,12 @@ var GRAMMAR = [
     { answer: "He gets up at 6:00 a.m.", ctx: "", a: ["what time does he get up"] },
     { answer: "He takes the bus.", ctx: "", a: ["how does he go to school"] },
     { answer: "He studies in the library for two hours.", ctx: "", a: ["how long does he study in the library"] },
-    { answer: "Because he wants to improve his English.", ctx: "", a: ["why does he study in the library", "why does he study english in the library"] },
     { answer: "He plays baseball with his friends.", ctx: "", a: ["what does he do on saturdays"] },
-    { answer: "He rests at home.", ctx: "", a: ["what does he do on sundays"] },
-    { answer: "He loves music.", ctx: "", a: ["what does he love"] },
-    { answer: "He likes dancing salsa.", ctx: "", a: ["what does he like"] },
     { answer: "He hates washing the dishes.", ctx: "", a: ["what does he hate"] },
-    { answer: "He can't stand fish.", ctx: "", a: ["what cant he stand"] },
     { answer: "Because there is a competition at the university.", ctx: "", a: ["why is he rehearsing a new dance"] },
     { answer: "He is rehearsing with his friend Laura.", ctx: "", a: ["who is he rehearsing with"] },
-    { answer: "Marie is French and she is a chef.", ctx: "", a: ["who is marie"] },
-    { answer: "She is a chef.", ctx: "", a: ["what is her job", "what does she do"] },
-    { answer: "She works in a restaurant in the city center.", ctx: "", a: ["where does she work"] },
-    { answer: "She starts work at 10:00 a.m.", ctx: "", a: ["what time does she start work"] },
-    { answer: "Kenji is Japanese and he is an engineer.", ctx: "", a: ["who is kenji"] },
-    { answer: "He wears a helmet and a yellow vest.", ctx: "", a: ["what does he wear at work"] },
-    { answer: "He is teaching Cuban students how to install solar panels.", ctx: "", a: ["what is he teaching these days", "what is he teaching"] },
-    { answer: "Lucía is Mexican and she is a journalist.", ctx: "", a: ["who is lucia"] },
-    { answer: "She is interviewing musicians for a documentary.", ctx: "", a: ["what is she doing this month", "what is she doing"] },
-    { answer: "Because they are professional and they love their work.", ctx: "", a: ["why does carlos admire his friends"] },
-    { answer: "In summer, it is hot and sunny.", ctx: "", a: ["what is the weather like in summer"] },
-    { answer: "His favorite season is summer.", ctx: "", a: ["what is his favorite season"] },
-    { answer: "He wears shorts and a T-shirt, sandals, a hat and sunglasses.", ctx: "", a: ["what does he wear in summer"] },
     { answer: "He wears jeans, a sweatshirt, sneakers and a scarf.", ctx: "", a: ["what does he wear in winter"] },
-    { answer: "Because he doesn't like the cold.", ctx: "He is wearing a jacket.", a: ["why is he wearing a jacket"] },
-    { answer: "Yes, it is.", ctx: "The wind is blowing.", a: ["is the wind blowing"] }
+    { answer: "No, he doesn't like getting up early.", ctx: "", a: ["does he like getting up early"] }
   ]
 },
 {
@@ -339,12 +317,93 @@ var GRAMMAR = [
 }
 ];
 
+/* ---------- reto difícil: 8 categorías × 5 = 40 ítems nuevos ---------- */
+var RETO = {
+  id: "reto", nav: "Reto difícil", title: "Reto difícil — ¿De verdad te lo sabes?",
+  sub: "40 ejercicios difíciles: distractores cercanos, detalles exactos del texto y trampas clásicas. 5 por categoría.",
+  cats: [
+    { name: "1. Comprensión — Verdadero o Falso", kind: "tf", items: [
+      { s: "Carlos gets up at 6:00 a.m. every day.", a: "F" },
+      { s: "His classes finish at 1:00 p.m.", a: "T" },
+      { s: "Kenji works in a restaurant.", a: "F" },
+      { s: "Lucía is interviewing musicians this month.", a: "T" },
+      { s: "Carlos wears a scarf in summer.", a: "F" }
+    ]},
+    { name: "2. Vocabulario", kind: "match", words: [
+      { w: "library", a: "a" }, { w: "documentary", a: "b" }, { w: "helmet", a: "c" },
+      { w: "sunglasses", a: "d" }, { w: "baseball", a: "e" }
+    ], options: [
+      ["a", "a place with many books where you can read and study"],
+      ["b", "a film about real people or events"],
+      ["c", "a hard hat that protects your head"],
+      ["d", "glasses that protect your eyes from the sun"],
+      ["e", "a sport with a bat and a ball"],
+      ["f", "a film with actors and a made-up story"]
+    ]},
+    { name: "3. Verbo to be", kind: "fill-select", bank: ["am", "is", "are", "isn't", "aren't"], items: [
+      { parts: ["There ", " a competition at the university this week."], a: [["is"]] },
+      { parts: ["My friends ", " professional and they love their work."], a: [["are"]] },
+      { parts: ["It ", " cold in Santiago in summer."], a: [["isn't"]] },
+      { parts: ["", " you a student?"], a: [["are"]] },
+      { parts: ["Lucía and Kenji ", " from Cuba."], a: [["aren't"]] }
+    ]},
+    { name: "4. Present simple vs present continuous", kind: "fill-text", items: [
+      { parts: ["I ", " (love) music."], a: [["love"]] },
+      { parts: ["He ", " (not/like) getting up early."], a: [["doesn't like", "does not like"]] },
+      { parts: ["Right now, he ", " (wear) a jacket."], a: [["is wearing"]] },
+      { parts: ["He ", " (speak) Spanish and English."], a: [["speaks"]] },
+      { parts: ["Look! It ", " (rain) now."], a: [["is raining"]] }
+    ]},
+    { name: "5. like / love / hate / enjoy / can't stand + -ing", kind: "fill-text", items: [
+      { parts: ["Carlos loves ", " (learn) about other countries."], a: [["learning"]] },
+      { parts: ["He enjoys ", " (read) the news every morning."], a: [["reading"]] },
+      { parts: ["Do you like ", " (play) baseball on Saturdays?"], a: [["playing"]] },
+      { parts: ["Lucía loves ", " (write) about music."], a: [["writing"]] },
+      { parts: ["Kenji likes ", " (teach) students."], a: [["teaching"]] }
+    ]},
+    { name: "6. Preposiciones (at / in / on)", kind: "fill-select", bank: ["at", "in", "on"], items: [
+      { parts: ["I read the news ", " the morning."], a: [["in"]] },
+      { parts: ["He is ", " school now."], a: [["at"]] },
+      { parts: ["He studies English ", " the afternoon."], a: [["in"]] },
+      { parts: ["I go to bed ", " night."], a: [["at"]] },
+      { parts: ["He plays baseball ", " the weekend."], a: [["on"]] }
+    ]},
+    { name: "7. Artículos (a / an)", kind: "fill-select", bank: ["a", "an"], items: [
+      { parts: ["He is ", " university student."], a: [["a"]] },
+      { parts: ["He studies English for ", " hour every day."], a: [["an"]] },
+      { parts: ["He is in ", " English class."], a: [["an"]] },
+      { parts: ["Marie is ", " French chef."], a: [["a"]] },
+      { parts: ["She writes for ", " newspaper."], a: [["a"]] }
+    ]},
+    { name: "8. Formar preguntas", kind: "question", items: [
+      { answer: "No, he doesn't like getting up early.", ctx: "", a: ["does he like getting up early"] },
+      { answer: "He never goes to bed after 10:30.", ctx: "", a: ["does he go to bed after 10 30"] },
+      { answer: "He reads the news every morning.", ctx: "", a: ["what does he read every morning"] },
+      { answer: "He practices his French for 30 minutes.", ctx: "", a: ["how long does he practice his french"] },
+      { answer: "They are French, Japanese and Mexican.", ctx: "", a: ["where are his friends from", "what nationality are his friends"] }
+    ]}
+  ]
+};
+
 /* ---------- unified section list ---------- */
+/* Orden: lectura → extracción (justo después del texto) → vocabulario →
+   gramática → reto difícil → redacción final. */
+function grammarSec(g){ return { id: g.id, nav: g.nav, title: g.title, sub: g.sub, kind: g.kind, data: g }; }
+var GMAP = {};
+GRAMMAR.forEach(function(g){ GMAP[g.id] = g; });
 var SECTIONS = [
   { id: READING.id, nav: READING.nav, title: READING.title, sub: READING.sub, kind: "reading", data: READING },
-  { id: VOCAB.id, nav: VOCAB.nav, title: VOCAB.title, sub: VOCAB.sub, kind: "match", data: VOCAB }
+  grammarSec(GMAP.extract),
+  { id: VOCAB.id, nav: VOCAB.nav, title: VOCAB.title, sub: VOCAB.sub, kind: "match", data: VOCAB },
+  grammarSec(GMAP.tobe),
+  grammarSec(GMAP.verbs),
+  grammarSec(GMAP.ing),
+  grammarSec(GMAP.prep),
+  grammarSec(GMAP.art),
+  grammarSec(GMAP.quest),
+  { id: RETO.id, nav: RETO.nav, title: RETO.title, sub: RETO.sub, kind: "reto", data: RETO },
+  grammarSec(GMAP.writing)
 ];
-GRAMMAR.forEach(function(g){ SECTIONS.push({ id: g.id, nav: g.nav, title: g.title, sub: g.sub, kind: g.kind, data: g }); });
 
 function sectionTotal(sec){
   if (sec.kind === "reading") return sec.data.ex1a.length;
@@ -357,6 +416,17 @@ function sectionTotal(sec){
   if (sec.kind === "question") return sec.data.items.length;
   if (sec.kind === "extract"){
     var t3 = 0; sec.data.items.forEach(function(it){ t3 += it.need; }); return t3;
+  }
+  if (sec.kind === "reto"){
+    var t4 = 0;
+    sec.data.cats.forEach(function(c){
+      if (c.kind === "tf" || c.kind === "question") t4 += c.items.length;
+      else if (c.kind === "match") t4 += c.words.length;
+      else if (c.kind === "fill-select" || c.kind === "fill-text"){
+        c.items.forEach(function(it){ t4 += it.a.length; });
+      }
+    });
+    return t4;
   }
   return 0;
 }
@@ -443,6 +513,44 @@ function gradeSection(sec){
       if (!okItem) errors.push({ label: it.q, user: boxVals.join(" | "), correct: it.correct });
     });
     return { score: score, total: total, errors: errors, items: items };
+  } else if (sec.kind === "reto"){
+    sec.data.cats.forEach(function(c, ci){
+      if (c.kind === "tf"){
+        c.items.forEach(function(it, i){
+          var u = ANS[sec.id + ":tf-" + ci + "-" + i] || "";
+          pushItem("r" + ci + "-tf-" + i, it.s, u === "" ? "(sin responder)" : (u === "T" ? "Verdadero" : "Falso"),
+            it.a === "T" ? "Verdadero" : "Falso", u === it.a);
+        });
+      } else if (c.kind === "match"){
+        c.words.forEach(function(wd, i){
+          var key = sec.id + ":m-" + ci + "-" + i;
+          var u = ANS[key] || "";
+          pushItem("r" + ci + "-m-" + i, wd.w + " (" + c.name + ")", u === "" ? "(sin responder)" : (u + " — " + (optDef(c, u) || "?")),
+            wd.a + " — " + optDef(c, wd.a), u === wd.a);
+        });
+      } else if (c.kind === "fill-select" || c.kind === "fill-text"){
+        c.items.forEach(function(it, i){
+          var blanksOk = 0, userParts = [], correctParts = [];
+          it.a.forEach(function(acc, b){
+            var u = ANS[sec.id + ":f-" + ci + "-" + i + "-" + b] || "";
+            var okB = acc.some(function(a){ return norm(u) === norm(a); });
+            if (okB) blanksOk++;
+            userParts.push(u === "" ? "(vacío)" : u);
+            correctParts.push(acc[0]);
+          });
+          var allOk = blanksOk === it.a.length;
+          score += blanksOk;
+          items.push({ id: "r" + ci + "-f-" + i, label: displayFill(it.parts), user: userParts.join(" / "), correct: correctParts.join(" / "), ok: allOk });
+          if (!allOk) errors.push({ label: displayFill(it.parts), user: userParts.join(" / "), correct: correctParts.join(" / ") });
+        });
+      } else if (c.kind === "question"){
+        c.items.forEach(function(it, i){
+          var u = ANS[sec.id + ":q-" + ci + "-" + i] || "";
+          var ok = it.a.some(function(a){ return norm(u) === norm(a); });
+          pushItem("r" + ci + "-q-" + i, "Respuesta: " + it.answer, u === "" ? "(sin responder)" : u, prettyQuestion(it.a[0]), ok);
+        });
+      }
+    });
   }
   return { score: score, total: total, errors: errors, items: items };
 }
@@ -468,6 +576,31 @@ function fillControls(sec, i, it){
     if (sec.kind === "fill-select"){
       h += '<select data-k="' + key + '"><option value="">—</option>';
       sec.data.bank.forEach(function(op){
+        h += '<option value="' + esc(op) + '"' + (val === op ? " selected" : "") + '>' + esc(op) + '</option>';
+      });
+      h += '</select>';
+    } else {
+      h += '<input type="text" class="blank" data-k="' + key + '" value="' + esc(val) + '" autocomplete="off">';
+    }
+  }
+  h += esc(it.parts[n] || "");
+  return h;
+}
+function tfButtonsReto(sec, ci, i){
+  var v = ANS[sec.id + ":tf-" + ci + "-" + i] || "";
+  return '<span class="tf"><button type="button" data-tf="' + sec.id + ":tf-" + ci + "-" + i + ':T" class="' + (v === "T" ? "sel-t" : "") + '">V</button>' +
+    '<button type="button" data-tf="' + sec.id + ":tf-" + ci + "-" + i + ':F" class="' + (v === "F" ? "sel-f" : "") + '">F</button></span>';
+}
+function fillControlsReto(sec, ci, i, it, cat){
+  var h = "";
+  var n = it.a.length;
+  for (var b = 0; b < n; b++){
+    h += esc(it.parts[b] || "");
+    var key = sec.id + ":f-" + ci + "-" + i + "-" + b;
+    var val = ANS[key] || "";
+    if (cat.kind === "fill-select"){
+      h += '<select data-k="' + key + '"><option value="">—</option>';
+      cat.bank.forEach(function(op){
         h += '<option value="' + esc(op) + '"' + (val === op ? " selected" : "") + '>' + esc(op) + '</option>';
       });
       h += '</select>';
@@ -540,6 +673,44 @@ function renderSections(){
         h += '</div><div class="fb"></div></div>';
       });
       h += '</div>';
+    } else if (sec.kind === "reto"){
+      h += '<span class="score zero" id="score-' + sec.id + '">Sin comprobar</span>';
+      sec.data.cats.forEach(function(c, ci){
+        h += '<div class="ex"><h3>' + esc(c.name) + '</h3>';
+        if (c.kind === "tf"){
+          h += '<p class="hint">Toca V (verdadero) o F (falso). Ojo con los detalles: días, horas y quién hace qué.</p>';
+          c.items.forEach(function(it, i){
+            h += '<div class="item" data-item="' + sec.id + ":r" + ci + "-tf-" + i + '"><div class="q">' + (i + 1) + '. ' + esc(it.s) + '</div>' + tfButtonsReto(sec, ci, i) + '<div class="fb"></div></div>';
+          });
+        } else if (c.kind === "match"){
+          h += '<div class="opts"><b>Significados:</b>' + c.options.map(function(o){ return esc(o[0]) + " — " + esc(o[1]); }).join("<br>") + '</div>';
+          h += '<table class="match-table"><tbody>';
+          c.words.forEach(function(wd, i){
+            var key = sec.id + ":m-" + ci + "-" + i;
+            var v = ANS[key] || "";
+            h += '<tr class="item" data-item="' + sec.id + ":r" + ci + "-m-" + i + '"><td>' + esc(wd.w) + '</td><td><select class="match" data-k="' + key + '"><option value="">— elige —</option>';
+            c.options.forEach(function(o){
+              h += '<option value="' + esc(o[0]) + '"' + (v === o[0] ? " selected" : "") + '>' + esc(o[0]) + ' — ' + esc(o[1]) + '</option>';
+            });
+            h += '</select><div class="fb"></div></td></tr>';
+          });
+          h += '</tbody></table>';
+        } else if (c.kind === "fill-select" || c.kind === "fill-text"){
+          h += '<p class="hint">Completa cada hueco. Cuidado con las trampas clásicas.</p>';
+          c.items.forEach(function(it, i){
+            h += '<div class="item" data-item="' + sec.id + ":r" + ci + "-f-" + i + '"><div class="q">' + (i + 1) + '. ' + fillControlsReto(sec, ci, i, it, c) + '</div><div class="fb"></div></div>';
+          });
+        } else if (c.kind === "question"){
+          h += '<p class="hint">Escribe la pregunta en inglés para cada respuesta.</p>';
+          c.items.forEach(function(it, i){
+            var v = ANS[sec.id + ":q-" + ci + "-" + i] || "";
+            h += '<div class="item" data-item="' + sec.id + ":r" + ci + "-q-" + i + '"><div class="q">' + (i + 1) + '. ' + esc(it.answer) + '</div>';
+            if (it.ctx) h += '<div class="ctx">' + esc(it.ctx) + '</div>';
+            h += '<input type="text" data-k="' + sec.id + ":q-" + ci + "-" + i + '" value="' + esc(v) + '" placeholder="Escribe la pregunta…" autocomplete="off"><div class="fb"></div></div>';
+          });
+        }
+        h += '</div>';
+      });
     } else if (sec.kind === "writing"){
       var txt = ANS["writing:text"] || "";
       var wc = wordCount(txt);
@@ -566,7 +737,7 @@ function updateTotal(){
     if (sec.kind === "writing") return;
     if (CHECKED[sec.id]){ s += CHECKED[sec.id].score; n++; }
   });
-  document.getElementById("total").textContent = "Total: " + s + " / " + TOTAL_MAX + (n ? " (" + n + " de 9 secciones comprobadas)" : "");
+  document.getElementById("total").textContent = "Total: " + s + " / " + TOTAL_MAX + (n ? " (" + n + " de 10 secciones comprobadas)" : "");
 }
 function checkSection(id, silent){
   var sec = null;
@@ -612,7 +783,7 @@ function buildTxt(){
     totMax += sectionTotal(sec);
     if (CHECKED[sec.id]){ tot += CHECKED[sec.id].score; checkedN++; }
   });
-  L.push("Total: " + tot + " / " + totMax + " (" + checkedN + " de 9 secciones comprobadas)");
+  L.push("Total: " + tot + " / " + totMax + " (" + checkedN + " de 10 secciones comprobadas)");
   L.push("");
   SECTIONS.forEach(function(sec){
     if (sec.kind === "writing") return;
