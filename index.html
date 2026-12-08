@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Super Guía de inglés — Práctica interactiva</title>
 <style>
   * { box-sizing: border-box; }
@@ -907,6 +910,16 @@ updateTotal();
   overlay.addEventListener("click", function(ev){ if (ev.target === overlay) closeModal(); });
   document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closeModal(); });
 })();
+
+/* ---------- service worker: la guía funciona sin internet ---------- */
+/* La primera vez se abre con datos y el service worker guarda la guía
+   en el teléfono; después abre sin conexión, con los ejercicios y la
+   descarga de resultados funcionando (todo se corrige en el cliente). */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () { /* sin SW, la guía sigue funcionando con internet */ });
+  });
+}
 </script>
 </body>
 </html>
